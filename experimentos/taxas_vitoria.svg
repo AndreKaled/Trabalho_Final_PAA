@@ -1,28 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
 <rect width="100%" height="100%" fill="white"/>
-<text x="380.0" y="25" text-anchor="middle" font-family="sans-serif" font-size="18">Taxa de vitória da busca com profundidade 3</text>
-<text x="18" y="195.0" transform="rotate(-90 18 195.0)" text-anchor="middle" font-family="sans-serif" font-size="13">taxa (0 a 1)</text>
-<line x1="75" y1="340.0" x2="735" y2="340.0" stroke="#dddddd"/>
-<text x="67" y="344.0" text-anchor="end" font-family="sans-serif" font-size="11">0.00</text>
-<line x1="75" y1="282.0" x2="735" y2="282.0" stroke="#dddddd"/>
-<text x="67" y="286.0" text-anchor="end" font-family="sans-serif" font-size="11">0.20</text>
-<line x1="75" y1="224.0" x2="735" y2="224.0" stroke="#dddddd"/>
-<text x="67" y="228.0" text-anchor="end" font-family="sans-serif" font-size="11">0.40</text>
-<line x1="75" y1="166.0" x2="735" y2="166.0" stroke="#dddddd"/>
-<text x="67" y="170.0" text-anchor="end" font-family="sans-serif" font-size="11">0.60</text>
-<line x1="75" y1="108.0" x2="735" y2="108.0" stroke="#dddddd"/>
-<text x="67" y="112.0" text-anchor="end" font-family="sans-serif" font-size="11">0.80</text>
-<line x1="75" y1="50.0" x2="735" y2="50.0" stroke="#dddddd"/>
-<text x="67" y="54.0" text-anchor="end" font-family="sans-serif" font-size="11">1.00</text>
-<line x1="75" y1="50" x2="75" y2="340" stroke="black"/>
-<line x1="75" y1="340" x2="735" y2="340" stroke="black"/>
-<line x1="75" y1="195.0" x2="735" y2="195.0" stroke="#666666" stroke-dasharray="5,4"/>
-<rect x="83.0" y="118.5" width="158.5" height="221.5" fill="#2ca02c"/>
-<text x="162.2" y="113.5" text-anchor="middle" font-family="sans-serif" font-size="10">0.76</text>
-<text x="245.5" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">random</text>
-<rect x="408.0" y="150.7" width="158.5" height="189.3" fill="#2ca02c"/>
-<text x="487.2" y="145.7" text-anchor="middle" font-family="sans-serif" font-size="10">0.65</text>
-<text x="570.5" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">greedy</text>
-<rect x="75" y="395" width="14" height="14" fill="#2ca02c"/>
-<text x="95" y="407" font-family="sans-serif" font-size="12">taxa de vitória</text>
+<text x="380.0" y="25" text-anchor="middle" font-family="sans-serif" font-size="17">Taxa de vitória por profundidade da busca</text>
+<text x="20" y="190.0" transform="rotate(-90 20 190.0)" text-anchor="middle" font-family="sans-serif" font-size="13">taxa de vitória</text>
+<text x="405.0" y="380" text-anchor="middle" font-family="sans-serif" font-size="13">profundidade da busca</text>
+<line x1="85" y1="335.0" x2="725" y2="335.0" stroke="#e1e1e1"/>
+<text x="76" y="339.0" text-anchor="end" font-family="sans-serif" font-size="11">0%</text>
+<line x1="85" y1="277.0" x2="725" y2="277.0" stroke="#e1e1e1"/>
+<text x="76" y="281.0" text-anchor="end" font-family="sans-serif" font-size="11">20%</text>
+<line x1="85" y1="219.0" x2="725" y2="219.0" stroke="#e1e1e1"/>
+<text x="76" y="223.0" text-anchor="end" font-family="sans-serif" font-size="11">40%</text>
+<line x1="85" y1="161.0" x2="725" y2="161.0" stroke="#e1e1e1"/>
+<text x="76" y="165.0" text-anchor="end" font-family="sans-serif" font-size="11">60%</text>
+<line x1="85" y1="103.0" x2="725" y2="103.0" stroke="#e1e1e1"/>
+<text x="76" y="107.0" text-anchor="end" font-family="sans-serif" font-size="11">80%</text>
+<line x1="85" y1="45.0" x2="725" y2="45.0" stroke="#e1e1e1"/>
+<text x="76" y="49.0" text-anchor="end" font-family="sans-serif" font-size="11">100%</text>
+<text x="85.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">3</text>
+<text x="405.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">4</text>
+<text x="725.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">5</text>
+<line x1="85" y1="45" x2="85" y2="335" stroke="#444444"/>
+<line x1="85" y1="335" x2="725" y2="335" stroke="#444444"/>
+<line x1="85" y1="190.0" x2="725" y2="190.0" stroke="#666666" stroke-dasharray="5,4"/>
+<text x="725" y="184.0" text-anchor="end" font-family="sans-serif" font-size="10">50,0%</text>
+<polyline points="85.0,114.5 405.0,90.3 725.0,81.2" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="85.0" cy="114.5" r="4" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<text x="85.0" y="105.5" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2ca02c">76,0%</text>
+<circle cx="405.0" cy="90.3" r="4" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<text x="405.0" y="81.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2ca02c">84,4%</text>
+<circle cx="725.0" cy="81.2" r="4" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<text x="725.0" y="72.2" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2ca02c">87,5%</text>
+<polyline points="85.0,120.5 405.0,90.3 725.0,102.4" fill="none" stroke="#ff7f0e" stroke-width="2.5"/>
+<circle cx="85.0" cy="120.5" r="4" fill="white" stroke="#ff7f0e" stroke-width="2"/>
+<text x="85.0" y="137.5" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#ff7f0e">74,0%</text>
+<circle cx="405.0" cy="90.3" r="4" fill="white" stroke="#ff7f0e" stroke-width="2"/>
+<text x="405.0" y="107.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#ff7f0e">84,4%</text>
+<circle cx="725.0" cy="102.4" r="4" fill="white" stroke="#ff7f0e" stroke-width="2"/>
+<text x="725.0" y="93.4" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#ff7f0e">80,2%</text>
+<line x1="85" y1="404" x2="110" y2="404" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="97" cy="404" r="4" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<text x="117" y="408" font-family="sans-serif" font-size="12">aleatório</text>
+<line x1="275" y1="404" x2="300" y2="404" stroke="#ff7f0e" stroke-width="2.5"/>
+<circle cx="287" cy="404" r="4" fill="white" stroke="#ff7f0e" stroke-width="2"/>
+<text x="307" y="408" font-family="sans-serif" font-size="12">guloso</text>
 </svg>

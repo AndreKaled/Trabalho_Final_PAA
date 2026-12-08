@@ -1,48 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
 <rect width="100%" height="100%" fill="white"/>
-<text x="380.0" y="25" text-anchor="middle" font-family="sans-serif" font-size="18">Profundidade completamente explorada (média)</text>
-<text x="18" y="195.0" transform="rotate(-90 18 195.0)" text-anchor="middle" font-family="sans-serif" font-size="13">profundidade</text>
-<line x1="75" y1="340.0" x2="735" y2="340.0" stroke="#dddddd"/>
-<text x="67" y="344.0" text-anchor="end" font-family="sans-serif" font-size="11">0.00</text>
-<line x1="75" y1="282.0" x2="735" y2="282.0" stroke="#dddddd"/>
-<text x="67" y="286.0" text-anchor="end" font-family="sans-serif" font-size="11">1.52</text>
-<line x1="75" y1="224.0" x2="735" y2="224.0" stroke="#dddddd"/>
-<text x="67" y="228.0" text-anchor="end" font-family="sans-serif" font-size="11">3.04</text>
-<line x1="75" y1="166.0" x2="735" y2="166.0" stroke="#dddddd"/>
-<text x="67" y="170.0" text-anchor="end" font-family="sans-serif" font-size="11">4.57</text>
-<line x1="75" y1="108.0" x2="735" y2="108.0" stroke="#dddddd"/>
-<text x="67" y="112.0" text-anchor="end" font-family="sans-serif" font-size="11">6.09</text>
-<line x1="75" y1="50.0" x2="735" y2="50.0" stroke="#dddddd"/>
-<text x="67" y="54.0" text-anchor="end" font-family="sans-serif" font-size="11">7.61</text>
-<line x1="75" y1="50" x2="75" y2="340" stroke="black"/>
-<line x1="75" y1="340" x2="735" y2="340" stroke="black"/>
-<rect x="83.0" y="291.3" width="39.3" height="48.7" fill="#d62728"/>
-<text x="102.7" y="286.3" text-anchor="middle" font-family="sans-serif" font-size="10">1.28</text>
-<rect x="126.3" y="282.8" width="39.3" height="57.2" fill="#1f77b4"/>
-<text x="146.0" y="277.8" text-anchor="middle" font-family="sans-serif" font-size="10">1.50</text>
-<text x="148.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.001</text>
-<rect x="213.0" y="242.6" width="39.3" height="97.4" fill="#d62728"/>
-<text x="232.7" y="237.6" text-anchor="middle" font-family="sans-serif" font-size="10">2.56</text>
-<rect x="256.3" y="215.1" width="39.3" height="124.9" fill="#1f77b4"/>
-<text x="276.0" y="210.1" text-anchor="middle" font-family="sans-serif" font-size="10">3.28</text>
-<text x="278.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.005</text>
-<rect x="343.0" y="193.9" width="39.3" height="146.1" fill="#d62728"/>
-<text x="362.7" y="188.9" text-anchor="middle" font-family="sans-serif" font-size="10">3.83</text>
-<rect x="386.3" y="145.3" width="39.3" height="194.7" fill="#1f77b4"/>
-<text x="406.0" y="140.3" text-anchor="middle" font-family="sans-serif" font-size="10">5.11</text>
-<text x="408.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.02</text>
-<rect x="473.0" y="153.7" width="39.3" height="186.3" fill="#d62728"/>
-<text x="492.7" y="148.7" text-anchor="middle" font-family="sans-serif" font-size="10">4.89</text>
-<rect x="516.3" y="75.4" width="39.3" height="264.6" fill="#1f77b4"/>
-<text x="536.0" y="70.4" text-anchor="middle" font-family="sans-serif" font-size="10">6.94</text>
-<text x="538.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.05</text>
-<rect x="603.0" y="111.4" width="39.3" height="228.6" fill="#d62728"/>
-<text x="622.7" y="106.4" text-anchor="middle" font-family="sans-serif" font-size="10">6.00</text>
-<rect x="646.3" y="50.0" width="39.3" height="290.0" fill="#1f77b4"/>
-<text x="666.0" y="45.0" text-anchor="middle" font-family="sans-serif" font-size="10">7.61</text>
-<text x="668.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.1</text>
-<rect x="75" y="395" width="14" height="14" fill="#d62728"/>
-<text x="95" y="407" font-family="sans-serif" font-size="12">sem poda</text>
-<rect x="245" y="395" width="14" height="14" fill="#1f77b4"/>
-<text x="265" y="407" font-family="sans-serif" font-size="12">com poda</text>
+<text x="380.0" y="25" text-anchor="middle" font-family="sans-serif" font-size="17">Profundidade completamente explorada (média geral)</text>
+<text x="20" y="190.0" transform="rotate(-90 20 190.0)" text-anchor="middle" font-family="sans-serif" font-size="13">profundidade</text>
+<text x="405.0" y="380" text-anchor="middle" font-family="sans-serif" font-size="13">orçamento de tempo (s, escala logarítmica)</text>
+<line x1="85" y1="335.0" x2="725" y2="335.0" stroke="#e1e1e1"/>
+<text x="76" y="339.0" text-anchor="end" font-family="sans-serif" font-size="11">0</text>
+<line x1="85" y1="262.5" x2="725" y2="262.5" stroke="#e1e1e1"/>
+<text x="76" y="266.5" text-anchor="end" font-family="sans-serif" font-size="11">2</text>
+<line x1="85" y1="190.0" x2="725" y2="190.0" stroke="#e1e1e1"/>
+<text x="76" y="194.0" text-anchor="end" font-family="sans-serif" font-size="11">4</text>
+<line x1="85" y1="117.5" x2="725" y2="117.5" stroke="#e1e1e1"/>
+<text x="76" y="121.5" text-anchor="end" font-family="sans-serif" font-size="11">6</text>
+<line x1="85" y1="45.0" x2="725" y2="45.0" stroke="#e1e1e1"/>
+<text x="76" y="49.0" text-anchor="end" font-family="sans-serif" font-size="11">8</text>
+<text x="85.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">0,005</text>
+<text x="233.1" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">0,02</text>
+<text x="405.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">0,1</text>
+<text x="576.9" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">0,5</text>
+<text x="725.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">2</text>
+<line x1="85" y1="45" x2="85" y2="335" stroke="#444444"/>
+<line x1="85" y1="335" x2="725" y2="335" stroke="#444444"/>
+<polyline points="85.0,288.2 233.1,258.0 405.0,199.1 576.9,179.4 725.0,153.8" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="85.0" cy="288.2" r="4" fill="white" stroke="#d62728" stroke-width="2"/>
+<text x="85.0" y="279.2" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#d62728">1,29</text>
+<circle cx="233.1" cy="258.0" r="4" fill="white" stroke="#d62728" stroke-width="2"/>
+<text x="233.1" y="249.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#d62728">2,12</text>
+<circle cx="405.0" cy="199.1" r="4" fill="white" stroke="#d62728" stroke-width="2"/>
+<text x="405.0" y="190.1" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#d62728">3,75</text>
+<circle cx="576.9" cy="179.4" r="4" fill="white" stroke="#d62728" stroke-width="2"/>
+<text x="576.9" y="170.4" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#d62728">4,29</text>
+<circle cx="725.0" cy="153.8" r="4" fill="white" stroke="#d62728" stroke-width="2"/>
+<text x="725.0" y="144.8" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#d62728">5,00</text>
+<polyline points="85.0,274.6 233.1,239.8 405.0,171.9 576.9,144.7 725.0,108.4" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="85.0" cy="274.6" r="4" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<text x="85.0" y="291.6" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1f77b4">1,67</text>
+<circle cx="233.1" cy="239.8" r="4" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<text x="233.1" y="256.8" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1f77b4">2,62</text>
+<circle cx="405.0" cy="171.9" r="4" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<text x="405.0" y="188.9" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1f77b4">4,50</text>
+<circle cx="576.9" cy="144.7" r="4" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<text x="576.9" y="161.7" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1f77b4">5,25</text>
+<circle cx="725.0" cy="108.4" r="4" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<text x="725.0" y="99.4" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1f77b4">6,25</text>
+<line x1="85" y1="404" x2="110" y2="404" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="97" cy="404" r="4" fill="white" stroke="#d62728" stroke-width="2"/>
+<text x="117" y="408" font-family="sans-serif" font-size="12">sem poda</text>
+<line x1="275" y1="404" x2="300" y2="404" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="287" cy="404" r="4" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<text x="307" y="408" font-family="sans-serif" font-size="12">com poda</text>
 </svg>

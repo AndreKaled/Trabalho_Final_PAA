@@ -1,0 +1,313 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{black!4},
+  xleftmargin=12pt,
+  xrightmargin=6pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  numbers=left,
+  numberstyle=\tiny\color{black!55},
+  stepnumber=1,
+  numbersep=7pt,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {∈}{{$\in$}}1 {∉}{{$\notin$}}1 {¬}{{$\neg$}}1 {←}{{$\leftarrow$}}1
+    {∅}{{$\emptyset$}}1 {≠}{{$\neq$}}1 {∪}{{$\cup$}}1 {∩}{{$\cap$}}1
+    {⊆}{{$\subseteq$}}1 {⊇}{{$\supseteq$}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1
+    {∞}{{$\infty$}}1 {→}{{$\to$}}1 {·}{{$\cdot$}}1 {’}{{$'$}}1 {~}{{$\sim$}}1
+    {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+    {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1
+    {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c{c}}}1
+    {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1 {Ç}{{\c{C}}}1
+    {É}{{\'E}}1 {Ê}{{\^E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ô}{{\^O}}1
+    {Õ}{{\~O}}1 {Ú}{{\'U}}1
+}
+
+\title{Pseudocódigos comentados\\Trabalho Final de PAA}
+\author{André e Alexandre}
+\date{Dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Convenções}
+
+Nos algoritmos sobre grafos, usamos $V=\{1,\ldots,n\}$ e listas de adjacência,
+salvo quando a matriz de adjacência é exigida explicitamente. A notação $N[v]$
+representa a vizinhança fechada $N(v)\cup\{v\}$. As complexidades de tempo usam
+o modelo RAM, com operações de custo constante sobre índices de vértices. A
+complexidade de espaço do algoritmo VENCE é analisada em bits.
+
+% =====================================================================
+\section{Parte I --- Sensores-Manaus}
+
+\subsection{Verificador: varredura centrada nos vértices}
+
+\begin{lstlisting}
+ALGORITMO VerificaSensoresAbordagem1(G = (V,E), K, c)
+    // Pré: V = {1,...,n} é não vazio, 1 <= K <= n e c é uma lista candidata.
+    // Pós: VERDADEIRO sse c é um conjunto dominante de G e |c| <= K.
+    se c é nula OU |c| = 0 OU |c| > K:
+        retorne FALSO
+
+    para i := 1 até |c|:                    // Valida vértices e repetições.
+        se c[i] ∉ V:
+            retorne FALSO
+        para j := i+1 até |c|:
+            se c[i] = c[j]:
+                retorne FALSO              // Certificado mal formado.
+
+    para cada v ∈ V:
+        coberto ← FALSO
+        se Pertence(c,v):                  // Busca linear em c.
+            coberto ← VERDADEIRO
+        senão:
+            para cada u ∈ Vizinhos(G,v):
+                se Pertence(c,u):
+                    coberto ← VERDADEIRO
+                    interrompa
+        se ¬coberto:
+            retorne FALSO
+
+    retorne VERDADEIRO
+    // Invariante do laço externo: todos os vértices já processados são
+    // dominados por c; ao final, c domina V e respeita o orçamento K.
+    // Complexidade: O(K^2 + (|V|+|E|)·K), pois Pertence(c,u) custa O(K).
+    // Teste de malformação: c = (u,u) deve retornar FALSO por repetição.
+\end{lstlisting}
+
+\subsection{Verificador: acumulação com conjunto auxiliar}
+
+\begin{lstlisting}
+ALGORITMO VerificaSensoresAbordagem2(G = (V,E), K, c)
+    // Pré: V = {1,...,n} é não vazio, 1 <= K <= n e c é uma lista candidata.
+    // Pós: VERDADEIRO sse c é um conjunto dominante de G e |c| <= K.
+    se c é nula OU |c| = 0 OU |c| > K:
+        retorne FALSO
+
+    EmC ← vetor de |V| valores FALSO
+    Cobertos ← vetor de |V| valores FALSO
+    quantidade ← 0
+
+    para cada u ∈ c:
+        se u ∉ V:
+            retorne FALSO                  // Vértice fora da entrada.
+        se EmC[u]:
+            retorne FALSO                  // Vértice repetido no certificado.
+        EmC[u] ← VERDADEIRO
+
+    para cada u ∈ c:                       // Inclui o sensor e sua vizinhança.
+        para cada w ∈ {u} ∪ Vizinhos(G,u):
+            se ¬Cobertos[w]:
+                Cobertos[w] ← VERDADEIRO
+                quantidade ← quantidade + 1
+
+    se quantidade = |V|:
+        retorne VERDADEIRO
+    retorne FALSO
+    // Invariante: Cobertos contém exatamente os vértices pertencentes a
+    // N[u] dos sensores já processados; quantidade = |Cobertos|.
+    // Complexidade: O(|V|+|E|+K) = O(|V|+|E|), com vetores booleanos.
+    // Teste de malformação: c = (u,u) deve retornar FALSO por repetição.
+\end{lstlisting}
+
+\subsection{Redução de Vertex-Cover para Sensores-Manaus}
+
+\begin{lstlisting}
+ALGORITMO ReducaoVertexCoverParaSensores(G = (V,E), K)
+    // Pré: G é não direcionado e 0 <= K <= |V|.
+    // Pós: devolve (G',K') tal que (G,K) ∈ VERTEX-COVER sse
+    //      (G',K') ∈ SENSORES-MANAUS.
+    V ← V \ {v ∈ V : Grau(G,v) = 0}         // Isolados são irrelevantes ao VC.
+    // E não muda: nenhum vértice removido possui arestas incidentes.
+
+    se V = ∅:                               // Cobertura vazia: resposta SIM.
+        retorne (({v0}, ∅), 1)              // Instância fixa SIM.
+
+    se K >= |V|:                            // Todos os vértices formam uma VC.
+        retorne (({v0}, ∅), 1)              // Instância fixa SIM.
+
+    se K = 0:                               // Há arestas: resposta NÃO.
+        retorne (({v0,v1}, ∅), 1)           // Dois isolados exigem 2 sensores.
+
+    V' ← V
+    E' ← E
+    para cada (u,v) ∈ E:
+        // Invariante: cada aresta processada já possui um nó z_uv e exatamente
+        // duas arestas auxiliares ligando z_uv a u e a v.
+        crie um novo vértice z_uv
+        V' ← V' ∪ {z_uv}
+        E' ← E' ∪ {(u,z_uv), (v,z_uv)}
+
+    K' ← K
+    retorne ((V',E'), K')
+    // Complexidade: O(|V|+|E|).
+    // Tamanho: |V'| = |V|+|E| e |E'| = 3|E|, após o pré-processamento.
+\end{lstlisting}
+
+\subsection{Heurística gulosa de conjunto dominante}
+
+\begin{lstlisting}
+ALGORITMO GulosoSensores(G = (V,E))
+    // Pré: G é não direcionado e V ≠ ∅.
+    // Pós: D é um conjunto dominante de G.
+    D ← ∅
+    NaoCobertos ← V
+
+    para cada v ∈ V:
+        Cobertura[v] ← {v} ∪ Vizinhos(G,v)  // Vizinhança fechada N[v].
+
+    enquanto NaoCobertos ≠ ∅:
+        // Invariante: D domina V \ NaoCobertos. Como N[u] contém u, algum
+        // candidato sempre cobre ao menos um vértice de NaoCobertos.
+        escolha u ∈ V que maximize |Cobertura[u] ∩ NaoCobertos|
+        D ← D ∪ {u}
+        NaoCobertos ← NaoCobertos \ Cobertura[u]
+
+    retorne D
+    // Complexidade: O(|V|+|E|) para as coberturas iniciais e
+    // O(|V|·(|V|+|E|)) no laço, que executa no máximo |V| iterações.
+    // Garantia demonstrada no artigo: |D| <= (ln(Delta+1)+1)·OPT.
+\end{lstlisting}
+
+% =====================================================================
+\section{Parte II --- Tron por sobrevivência}
+
+\subsection{Decisão exata em espaço polinomial}
+
+\begin{lstlisting}
+ALGORITMO VENCE(s = (G,R,p_A,p_B,t))
+    // Pré: V = {1,...,n}; M é a matriz de adjacência global de G;
+    //      s é uma posição válida e R contém os vértices livres.
+    // Pós: VERDADEIRO sse o jogador da vez tem estratégia vencedora em s.
+    para v := 1 até n:
+        // Invariante: nenhum movimento do prefixo já examinado leva a uma
+        // posição perdedora para o adversário.
+        se M[p_t][v] = 1 e v ∈ R:            // v é um movimento legal.
+            se t = A:
+                s' ← (G,R \ {v},v,p_B,B)
+            senão:
+                s' ← (G,R \ {v},p_A,v,A)
+
+            se ¬VENCE(s'):
+                retorne VERDADEIRO          // O adversário perde no filho.
+
+    retorne FALSO                           // Não há movimento vencedor.
+    // Correção: indução forte em |R|; cada filho tem um vértice livre a menos.
+    // Complexidade: tempo exponencial no pior caso.
+    // Espaço: O(n^2) bits, com O(n) quadros de O(n) bits e M por referência.
+\end{lstlisting}
+
+\subsection{Redução de Tron-Pontuação para Tron-Sobrevivência}
+
+\begin{lstlisting}
+ALGORITMO ReducaoTronPontuacaoParaSobrevivencia(G,a,b)
+    // Pré: G é não direcionado; a,b ∈ V são distintos.
+    // Pós: a resposta para A é preservada ao trocar pontuação por sobrevivência.
+    retorne (G,a,b)
+    // Correção: segue do Lema do primeiro bloqueio, provado no artigo.
+    // Complexidade: O(N) para copiar uma entrada de N bits; saída com N bits.
+\end{lstlisting}
+
+\subsection{Busca Negamax com poda alfa-beta}
+
+\begin{lstlisting}
+ALGORITMO NegamaxAlfaBeta(s,d,alfa,beta)
+    // Pré: s é válida, d >= 0, alfa < beta e Avaliar(s) ∈ [-1,1].
+    // Pós: retorna o valor na perspectiva do jogador da vez, dentro da
+    //      janela [alfa,beta]. Na janela (-infinito,+infinito), retorna o
+    //      valor exato da busca de profundidade d; sem limite de d, o do jogo.
+    L ← MovimentosLegais(s)
+    se L = ∅:
+        retorne -1                          // O jogador da vez foi eliminado.
+    se d = 0:
+        retorne AvaliarArea(G,s)           // Folha heurística.
+
+    melhor ← -infinito
+    para m ∈ OrdenarMovimentos(G,s,L):
+        // Invariante: melhor é o maior valor encontrado até agora. Se ele
+        // atinge beta, os ramos restantes não alteram a decisão ancestral.
+        filho ← Aplicar(s,m)
+        valor ← -NegamaxAlfaBeta(filho,d-1,-beta,-alfa)
+        melhor ← max(melhor,valor)
+        alfa ← max(alfa,melhor)
+        se alfa >= beta:
+            interrompa                     // Poda alfa-beta.
+
+    retorne melhor
+    // Correção: indução em d e invariante da janela, apresentados no artigo.
+    // Complexidade: O(b^d) chamadas no pior caso, com ramificação b;
+    // cada avaliação heurística acrescenta O(|V|+|E|) por folha avaliada.
+\end{lstlisting}
+
+\subsection{Ordenação heurística de movimentos}
+
+\begin{lstlisting}
+ALGORITMO OrdenarMovimentos(G,s,L)
+    // Pré: s é válida e L contém os movimentos legais de s.
+    // Pós: vitórias imediatas vêm primeiro; as demais jogadas são ordenadas
+    //      da menor para a maior avaliação do adversário, com desempate por m.
+    para cada m ∈ L:
+        filho ← Aplicar(s,m)
+        se Terminal(G,filho):
+            prioridade[m] ← 0              // Vitória imediata para quem joga agora.
+            chave[m] ← 0
+        senão:
+            prioridade[m] ← 1
+            chave[m] ← AvaliarArea(G,filho) // Perspectiva do adversário.
+
+    retorne L ordenado por (prioridade[m],chave[m],m), em ordem crescente
+    // Menor chave favorece quem joga agora, pois indica menos espaço para
+    // o adversário no filho. A ordenação não muda o valor minimax exato.
+    // Complexidade: O(|L|·(|V|+|E|) + |L|·log|L|).
+\end{lstlisting}
+
+\subsection{Avaliação por espaço alcançável}
+
+\begin{lstlisting}
+ALGORITMO AvaliarArea(G,s = (G,R,p_A,p_B,t))
+    // Pré: s é posição não terminal; R contém os vértices livres.
+    // Pós: retorna (A_t-A_o)/(A_t+A_o), na perspectiva do jogador da vez.
+    A_t ← Alcancaveis(G,R,p_t)
+    A_o ← Alcancaveis(G,R,p_oponente(t))
+    retorne (A_t-A_o)/(A_t+A_o)
+    // Como s é não terminal, A_t >= 1 e o denominador é positivo.
+    // Garantia demonstrada no artigo: |h(s)-v(s)| <= 1+|h(s)| <= 2.
+
+ALGORITMO Alcancaveis(G,R,inicio)
+    // Pré: inicio ∈ V e R ⊆ V é o conjunto de vértices livres.
+    // Pós: retorna quantos vértices de R são alcançáveis a partir de inicio.
+    visitados ← ∅
+    pilha ← [inicio]
+
+    enquanto pilha ≠ ∅:
+        // Invariante: visitados contém apenas vértices de R já descobertos,
+        // todos alcançáveis, e cada um foi empilhado exatamente uma vez.
+        u ← Desempilhar(pilha)
+        para cada v ∈ Vizinhos(G,u):
+            se v ∈ R e v ∉ visitados:
+                visitados ← visitados ∪ {v}
+                Empilhar(pilha,v)
+
+    retorne |visitados|
+    // Complexidade das duas chamadas a Alcancaveis: O(|V|+|E|).
+\end{lstlisting}
+
+\end{document}

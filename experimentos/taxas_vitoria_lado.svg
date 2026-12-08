@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="25" text-anchor="middle" font-family="sans-serif" font-size="17">Taxa de vitória por profundidade e lado</text>
+<text x="20" y="190.0" transform="rotate(-90 20 190.0)" text-anchor="middle" font-family="sans-serif" font-size="13">taxa de vitória</text>
+<text x="405.0" y="380" text-anchor="middle" font-family="sans-serif" font-size="13">profundidade da busca</text>
+<line x1="85" y1="335.0" x2="725" y2="335.0" stroke="#e1e1e1"/>
+<text x="76" y="339.0" text-anchor="end" font-family="sans-serif" font-size="11">0%</text>
+<line x1="85" y1="277.0" x2="725" y2="277.0" stroke="#e1e1e1"/>
+<text x="76" y="281.0" text-anchor="end" font-family="sans-serif" font-size="11">20%</text>
+<line x1="85" y1="219.0" x2="725" y2="219.0" stroke="#e1e1e1"/>
+<text x="76" y="223.0" text-anchor="end" font-family="sans-serif" font-size="11">40%</text>
+<line x1="85" y1="161.0" x2="725" y2="161.0" stroke="#e1e1e1"/>
+<text x="76" y="165.0" text-anchor="end" font-family="sans-serif" font-size="11">60%</text>
+<line x1="85" y1="103.0" x2="725" y2="103.0" stroke="#e1e1e1"/>
+<text x="76" y="107.0" text-anchor="end" font-family="sans-serif" font-size="11">80%</text>
+<line x1="85" y1="45.0" x2="725" y2="45.0" stroke="#e1e1e1"/>
+<text x="76" y="49.0" text-anchor="end" font-family="sans-serif" font-size="11">100%</text>
+<text x="85.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">3</text>
+<text x="405.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">4</text>
+<text x="725.0" y="356" text-anchor="middle" font-family="sans-serif" font-size="11">5</text>
+<line x1="85" y1="45" x2="85" y2="335" stroke="#444444"/>
+<line x1="85" y1="335" x2="725" y2="335" stroke="#444444"/>
+<line x1="85" y1="190.0" x2="725" y2="190.0" stroke="#666666" stroke-dasharray="5,4"/>
+<text x="725" y="184.0" text-anchor="end" font-family="sans-serif" font-size="10">50,0%</text>
+<polyline points="85.0,105.4 405.0,69.2 725.0,57.1" fill="none" stroke="#1b7837" stroke-width="2.5"/>
+<circle cx="85.0" cy="105.4" r="4" fill="white" stroke="#1b7837" stroke-width="2"/>
+<circle cx="405.0" cy="69.2" r="4" fill="white" stroke="#1b7837" stroke-width="2"/>
+<circle cx="725.0" cy="57.1" r="4" fill="white" stroke="#1b7837" stroke-width="2"/>
+<polyline points="85.0,123.5 405.0,111.5 725.0,105.4" fill="none" stroke="#7fbf7b" stroke-width="2.5"/>
+<circle cx="85.0" cy="123.5" r="4" fill="white" stroke="#7fbf7b" stroke-width="2"/>
+<circle cx="405.0" cy="111.5" r="4" fill="white" stroke="#7fbf7b" stroke-width="2"/>
+<circle cx="725.0" cy="105.4" r="4" fill="white" stroke="#7fbf7b" stroke-width="2"/>
+<polyline points="85.0,93.3 405.0,69.2 725.0,81.2" fill="none" stroke="#d94801" stroke-width="2.5"/>
+<circle cx="85.0" cy="93.3" r="4" fill="white" stroke="#d94801" stroke-width="2"/>
+<circle cx="405.0" cy="69.2" r="4" fill="white" stroke="#d94801" stroke-width="2"/>
+<circle cx="725.0" cy="81.2" r="4" fill="white" stroke="#d94801" stroke-width="2"/>
+<polyline points="85.0,147.7 405.0,111.5 725.0,123.5" fill="none" stroke="#fdae6b" stroke-width="2.5"/>
+<circle cx="85.0" cy="147.7" r="4" fill="white" stroke="#fdae6b" stroke-width="2"/>
+<circle cx="405.0" cy="111.5" r="4" fill="white" stroke="#fdae6b" stroke-width="2"/>
+<circle cx="725.0" cy="123.5" r="4" fill="white" stroke="#fdae6b" stroke-width="2"/>
+<line x1="85" y1="404" x2="110" y2="404" stroke="#1b7837" stroke-width="2.5"/>
+<circle cx="97" cy="404" r="4" fill="white" stroke="#1b7837" stroke-width="2"/>
+<text x="117" y="408" font-family="sans-serif" font-size="12">aleatório — A</text>
+<line x1="240" y1="404" x2="265" y2="404" stroke="#7fbf7b" stroke-width="2.5"/>
+<circle cx="252" cy="404" r="4" fill="white" stroke="#7fbf7b" stroke-width="2"/>
+<text x="272" y="408" font-family="sans-serif" font-size="12">aleatório — B</text>
+<line x1="395" y1="404" x2="420" y2="404" stroke="#d94801" stroke-width="2.5"/>
+<circle cx="407" cy="404" r="4" fill="white" stroke="#d94801" stroke-width="2"/>
+<text x="427" y="408" font-family="sans-serif" font-size="12">guloso — A</text>
+<line x1="550" y1="404" x2="575" y2="404" stroke="#fdae6b" stroke-width="2.5"/>
+<circle cx="562" cy="404" r="4" fill="white" stroke="#fdae6b" stroke-width="2"/>
+<text x="582" y="408" font-family="sans-serif" font-size="12">guloso — B</text>
+</svg>
