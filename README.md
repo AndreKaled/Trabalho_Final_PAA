@@ -7,14 +7,14 @@ A descrição completa das atividades e entregas está em [especificacao.md](esp
 ## Partes do trabalho
 
 - **Parte I — Aplicação real:** modelagem de um problema real como um problema clássico de decisão, prova de NP-completude, redução polinomial, heurística com análise de qualidade, algoritmo exato e experimentos.
-- **Parte II — Jogo combinatório:** estudo do TNT Run generalizado, com regras formais, análise de complexidade, busca adversarial e experimentos.
+- **Parte II — Jogo combinatório:** estudo de Tron generalizado por sobrevivência, com regras formais, análise de complexidade, busca adversarial e experimentos.
 
-## TNTRun
+## Tron por sobrevivência
 
-O TNTRun é uma adaptação por turnos do minigame para dois jogadores. A arena é representada por um grafo: cada vértice é um bloco e cada aresta é um movimento possível.
+O simulador implementa a variante combinatória de Tron para dois jogadores. O tabuleiro é representado por um grafo: cada vértice é uma posição e cada aresta é um movimento possível.
 
-- Os jogadores se alternam e devem ir para um bloco adjacente disponível.
-- Blocos utilizados são destruídos e não podem ser visitados novamente.
+- Os jogadores se alternam e devem ir para um vértice adjacente disponível.
+- Vértices visitados não podem ser utilizados novamente por nenhum jogador.
 - Perde quem não tiver nenhum movimento legal na sua vez.
 
 O projeto inclui uma CLI, uma interface gráfica em Tkinter, busca exata com backtracking e busca com profundidade limitada usando heurística.
@@ -24,13 +24,13 @@ O projeto inclui uma CLI, uma interface gráfica em Tkinter, busca exata com bac
 Execute o exemplo no terminal, sem instalar dependências:
 
 ```bash
-python3 tnt_run.py toy --trace
+python3 tron.py toy --trace
 ```
 
 Para abrir a interface gráfica localmente, é necessário ter o Tkinter instalado:
 
 ```bash
-python3 tnt_run.py gui
+python3 tron.py gui
 ```
 
 Também é possível usar Docker Compose:
@@ -42,10 +42,11 @@ docker compose run --rm tnt
 xhost -local:root
 ```
 
-Para rodar os testes da lógica:
+Para rodar os testes da lógica e gerar os experimentos:
 
 ```bash
-python3 -m unittest -v test_tnt_run.py
+python3 -m unittest -v test_tron.py
+python3 experimentos.py
 ```
 
-Consulte o [README do TNTRun](README_TNT_RUN.md) para ver partidas entre agentes, experimentos, edição do tabuleiro e todas as opções de execução.
+Os CSVs e as figuras ficam em `experimentos/`. Consulte o [README do simulador](README_TRON.md) para ver partidas entre agentes, experimentos, edição do tabuleiro e todas as opções de execução.

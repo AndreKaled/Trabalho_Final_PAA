@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="25" text-anchor="middle" font-family="sans-serif" font-size="18">Profundidade completamente explorada (média)</text>
+<text x="18" y="195.0" transform="rotate(-90 18 195.0)" text-anchor="middle" font-family="sans-serif" font-size="13">profundidade</text>
+<line x1="75" y1="340.0" x2="735" y2="340.0" stroke="#dddddd"/>
+<text x="67" y="344.0" text-anchor="end" font-family="sans-serif" font-size="11">0.00</text>
+<line x1="75" y1="282.0" x2="735" y2="282.0" stroke="#dddddd"/>
+<text x="67" y="286.0" text-anchor="end" font-family="sans-serif" font-size="11">1.52</text>
+<line x1="75" y1="224.0" x2="735" y2="224.0" stroke="#dddddd"/>
+<text x="67" y="228.0" text-anchor="end" font-family="sans-serif" font-size="11">3.04</text>
+<line x1="75" y1="166.0" x2="735" y2="166.0" stroke="#dddddd"/>
+<text x="67" y="170.0" text-anchor="end" font-family="sans-serif" font-size="11">4.57</text>
+<line x1="75" y1="108.0" x2="735" y2="108.0" stroke="#dddddd"/>
+<text x="67" y="112.0" text-anchor="end" font-family="sans-serif" font-size="11">6.09</text>
+<line x1="75" y1="50.0" x2="735" y2="50.0" stroke="#dddddd"/>
+<text x="67" y="54.0" text-anchor="end" font-family="sans-serif" font-size="11">7.61</text>
+<line x1="75" y1="50" x2="75" y2="340" stroke="black"/>
+<line x1="75" y1="340" x2="735" y2="340" stroke="black"/>
+<rect x="83.0" y="291.3" width="39.3" height="48.7" fill="#d62728"/>
+<text x="102.7" y="286.3" text-anchor="middle" font-family="sans-serif" font-size="10">1.28</text>
+<rect x="126.3" y="282.8" width="39.3" height="57.2" fill="#1f77b4"/>
+<text x="146.0" y="277.8" text-anchor="middle" font-family="sans-serif" font-size="10">1.50</text>
+<text x="148.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.001</text>
+<rect x="213.0" y="242.6" width="39.3" height="97.4" fill="#d62728"/>
+<text x="232.7" y="237.6" text-anchor="middle" font-family="sans-serif" font-size="10">2.56</text>
+<rect x="256.3" y="215.1" width="39.3" height="124.9" fill="#1f77b4"/>
+<text x="276.0" y="210.1" text-anchor="middle" font-family="sans-serif" font-size="10">3.28</text>
+<text x="278.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.005</text>
+<rect x="343.0" y="193.9" width="39.3" height="146.1" fill="#d62728"/>
+<text x="362.7" y="188.9" text-anchor="middle" font-family="sans-serif" font-size="10">3.83</text>
+<rect x="386.3" y="145.3" width="39.3" height="194.7" fill="#1f77b4"/>
+<text x="406.0" y="140.3" text-anchor="middle" font-family="sans-serif" font-size="10">5.11</text>
+<text x="408.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.02</text>
+<rect x="473.0" y="153.7" width="39.3" height="186.3" fill="#d62728"/>
+<text x="492.7" y="148.7" text-anchor="middle" font-family="sans-serif" font-size="10">4.89</text>
+<rect x="516.3" y="75.4" width="39.3" height="264.6" fill="#1f77b4"/>
+<text x="536.0" y="70.4" text-anchor="middle" font-family="sans-serif" font-size="10">6.94</text>
+<text x="538.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.05</text>
+<rect x="603.0" y="111.4" width="39.3" height="228.6" fill="#d62728"/>
+<text x="622.7" y="106.4" text-anchor="middle" font-family="sans-serif" font-size="10">6.00</text>
+<rect x="646.3" y="50.0" width="39.3" height="290.0" fill="#1f77b4"/>
+<text x="666.0" y="45.0" text-anchor="middle" font-family="sans-serif" font-size="10">7.61</text>
+<text x="668.0" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">0.1</text>
+<rect x="75" y="395" width="14" height="14" fill="#d62728"/>
+<text x="95" y="407" font-family="sans-serif" font-size="12">sem poda</text>
+<rect x="245" y="395" width="14" height="14" fill="#1f77b4"/>
+<text x="265" y="407" font-family="sans-serif" font-size="12">com poda</text>
+</svg>

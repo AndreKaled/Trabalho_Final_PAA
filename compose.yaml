@@ -1,9 +1,9 @@
 services:
-  tnt:
+  tron:
     build: .
-    image: tnt-run:local
+    image: tron:local
     environment:
       DISPLAY: ${DISPLAY}
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
-    command: ["python3", "tnt_run.py", "gui"]
+    command: ["python3", "tron.py", "gui"]

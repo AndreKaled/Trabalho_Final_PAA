@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="25" text-anchor="middle" font-family="sans-serif" font-size="18">Nós visitados pela busca exata (média)</text>
+<text x="18" y="195.0" transform="rotate(-90 18 195.0)" text-anchor="middle" font-family="sans-serif" font-size="13">nós visitados</text>
+<line x1="75" y1="340.0" x2="735" y2="340.0" stroke="#dddddd"/>
+<text x="67" y="344.0" text-anchor="end" font-family="sans-serif" font-size="11">0.00</text>
+<line x1="75" y1="282.0" x2="735" y2="282.0" stroke="#dddddd"/>
+<text x="67" y="286.0" text-anchor="end" font-family="sans-serif" font-size="11">10.75</text>
+<line x1="75" y1="224.0" x2="735" y2="224.0" stroke="#dddddd"/>
+<text x="67" y="228.0" text-anchor="end" font-family="sans-serif" font-size="11">21.50</text>
+<line x1="75" y1="166.0" x2="735" y2="166.0" stroke="#dddddd"/>
+<text x="67" y="170.0" text-anchor="end" font-family="sans-serif" font-size="11">32.25</text>
+<line x1="75" y1="108.0" x2="735" y2="108.0" stroke="#dddddd"/>
+<text x="67" y="112.0" text-anchor="end" font-family="sans-serif" font-size="11">43.00</text>
+<line x1="75" y1="50.0" x2="735" y2="50.0" stroke="#dddddd"/>
+<text x="67" y="54.0" text-anchor="end" font-family="sans-serif" font-size="11">53.75</text>
+<line x1="75" y1="50" x2="75" y2="340" stroke="black"/>
+<line x1="75" y1="340" x2="735" y2="340" stroke="black"/>
+<rect x="83.0" y="310.3" width="50.2" height="29.7" fill="#d62728"/>
+<text x="108.1" y="305.3" text-anchor="middle" font-family="sans-serif" font-size="10">5.50</text>
+<rect x="137.2" y="310.3" width="50.2" height="29.7" fill="#1f77b4"/>
+<text x="162.2" y="305.3" text-anchor="middle" font-family="sans-serif" font-size="10">5.50</text>
+<text x="164.2" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">5</text>
+<rect x="245.5" y="291.4" width="50.2" height="48.6" fill="#d62728"/>
+<text x="270.6" y="286.4" text-anchor="middle" font-family="sans-serif" font-size="10">9.00</text>
+<rect x="299.7" y="291.4" width="50.2" height="48.6" fill="#1f77b4"/>
+<text x="324.8" y="286.4" text-anchor="middle" font-family="sans-serif" font-size="10">9.00</text>
+<text x="326.8" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">6</text>
+<rect x="408.0" y="129.6" width="50.2" height="210.4" fill="#d62728"/>
+<text x="433.1" y="124.6" text-anchor="middle" font-family="sans-serif" font-size="10">39.00</text>
+<rect x="462.2" y="194.3" width="50.2" height="145.7" fill="#1f77b4"/>
+<text x="487.2" y="189.3" text-anchor="middle" font-family="sans-serif" font-size="10">27.00</text>
+<text x="489.2" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">7</text>
+<rect x="570.5" y="50.0" width="50.2" height="290.0" fill="#d62728"/>
+<text x="595.6" y="45.0" text-anchor="middle" font-family="sans-serif" font-size="10">53.75</text>
+<rect x="624.7" y="175.4" width="50.2" height="164.6" fill="#1f77b4"/>
+<text x="649.8" y="170.4" text-anchor="middle" font-family="sans-serif" font-size="10">30.50</text>
+<text x="651.8" y="362" text-anchor="middle" font-family="sans-serif" font-size="12">8</text>
+<rect x="75" y="395" width="14" height="14" fill="#d62728"/>
+<text x="95" y="407" font-family="sans-serif" font-size="12">sem poda</text>
+<rect x="245" y="395" width="14" height="14" fill="#1f77b4"/>
+<text x="265" y="407" font-family="sans-serif" font-size="12">com poda</text>
+</svg>

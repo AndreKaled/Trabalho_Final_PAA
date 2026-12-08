@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""TNT Run combinatório: exemplo toy, partidas e busca com/sem poda.
+"""Tron combinatório por sobrevivência: exemplo, partidas e busca com/sem poda.
 
-    python3 tnt_run.py toy --trace
-    python3 tnt_run.py play --a search --b greedy --depth 4
-    python3 tnt_run.py experiment --max-n 7 --graphs 2 --csv resultados.csv
+    python3 tron.py toy --trace
+    python3 tron.py play --a search --b greedy --depth 4
 
 Valores: +1 = vitória do jogador DA VEZ; -1 = derrota.
 A busca exata (depth=None) não guarda a árvore nem usa memoização.
@@ -12,13 +11,11 @@ A busca exata (depth=None) não guarda a árvore nem usa memoização.
 from __future__ import annotations
 
 import argparse
-import csv
 import math
 import random
 import sys
 import time
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Callable, Iterable
 
 
@@ -43,17 +40,20 @@ class Result:
     seconds: float = 0
 
 
+class SearchTimeout(Exception):
+    """Interrompe uma busca quando o orçamento de tempo termina."""
+
+
 class Game:
     def __init__(
         self,
         vertices: Iterable[str],
         edges: Iterable[tuple[str, str]],
         layout: dict[str, tuple[int, int]] | None = None,
-        player_names: tuple[str, str] = ("A", "B"),
     ):
         self.adj = {v: set() for v in vertices}
         self.layout = layout or {}  # vértice -> (linha, coluna), usado na visualização
-        self.player_names = player_names
+        self.player_names = ("A", "B")
         for u, v in edges:
             if u == v or u not in self.adj or v not in self.adj:
                 raise ValueError(f"Aresta inválida: {(u, v)}")
@@ -70,9 +70,7 @@ class Game:
     def initial_state(self, a: str, b: str) -> State:
         if a == b or a not in self.adj or b not in self.adj:
             raise ValueError("Posições iniciais inválidas.")
-        # Vértices isolados servem como espaços indisponíveis na visualização.
-        remaining = frozenset(v for v in self.adj if self.adj[v] or v in (a, b)) - {a, b}
-        return State(remaining, (a, b), turn=0)
+        return State(frozenset(self.adj) - {a, b}, (a, b), turn=0)
 
     def moves(self, state: State) -> tuple[str, ...]:
         return tuple(sorted(self.adj[state.current] & state.remaining))
@@ -106,6 +104,21 @@ def area_heuristic(game: Game, state: State) -> float:
     return 0.0 if own + other == 0 else (own - other) / (own + other)
 
 
+def order_moves(game: Game, state: State, moves: tuple[str, ...], mode: str) -> tuple[str, ...]:
+    """Ordena jogadas sem alterar o valor minimax de uma busca concluída."""
+    if mode == "lexicographic":
+        return moves
+    if mode != "heuristic":
+        raise ValueError(f"Ordenação desconhecida: {mode}")
+
+    def key(move: str):
+        child = game.apply(state, move)
+        # Vitória imediata primeiro; depois, melhor valor para quem joga agora.
+        return (-game.terminal(child), area_heuristic(game, child), move)
+
+    return tuple(sorted(moves, key=key))
+
+
 def search(
     game: Game,
     state: State,
@@ -113,8 +126,13 @@ def search(
     prune: bool = True,
     heuristic: Callable[[Game, State], float] = area_heuristic,
     trace: bool = False,
+    deadline: float | None = None,
+    order: str = "lexicographic",
 ) -> Result:
-    """Negamax em DFS; depth=None é exato, depth=N usa a heurística."""
+    """Negamax em DFS; depth=None é exato, depth=N usa a heurística.
+
+    Se ``deadline`` é informado, um SearchTimeout é lançado ao estourá-lo.
+    """
     result = Result()
 
     def log(level: int, text: str) -> None:
@@ -122,6 +140,8 @@ def search(
             print("  " * level + text)
 
     def visit(s: State, d: int | None, alpha: float, beta: float, level: int) -> float:
+        if deadline is not None and time.perf_counter() >= deadline:
+            raise SearchTimeout
         result.nodes += 1
         result.max_depth = max(result.max_depth, level)
         player = game.player_name(s.turn)
@@ -142,7 +162,7 @@ def search(
             return value
 
         best = -math.inf
-        for move in moves:
+        for move in order_moves(game, s, moves, order):
             log(level, f"{player} escolhe {move}")
             child_depth = None if d is None else d - 1
             value = -visit(game.apply(s, move), child_depth, -beta, -alpha, level + 1)
@@ -158,8 +178,54 @@ def search(
 
     started = time.perf_counter()
     result.value = visit(state, depth, -math.inf, math.inf, 0)
+    if deadline is not None and time.perf_counter() > deadline:
+        raise SearchTimeout
     result.seconds = time.perf_counter() - started
     return result
+
+
+def iterative_deepening(
+    game: Game,
+    state: State,
+    time_limit: float,
+    prune: bool = True,
+    max_depth: int | None = None,
+    order: str = "lexicographic",
+) -> Result:
+    """Aprofunda iterativamente até o limite de tempo e agrega os resultados.
+
+    ``max_depth`` no resultado é a última profundidade totalmente concluída.
+    Buscas interrompidas pelo prazo são descartadas.
+    """
+    if time_limit < 0:
+        raise ValueError("O orçamento de tempo não pode ser negativo.")
+    if max_depth is not None and max_depth < 1:
+        raise ValueError("max_depth deve ser positivo ou None.")
+
+    started = time.perf_counter()
+    deadline = started + time_limit
+    total = Result()
+    if game.terminal(state):
+        total.value = -1
+        total.nodes = 1
+        total.terminals = 1
+        total.seconds = time.perf_counter() - started
+        return total
+
+    depth_limit = len(state.remaining) if max_depth is None else min(max_depth, len(state.remaining))
+    for depth in range(1, depth_limit + 1):
+        try:
+            current = search(game, state, depth, prune, deadline=deadline, order=order)
+        except SearchTimeout:
+            break
+        total.value = current.value
+        total.nodes += current.nodes
+        total.terminals += current.terminals
+        total.cutoffs += current.cutoffs
+        total.max_depth = depth
+
+    total.seconds = time.perf_counter() - started
+    return total
 
 
 def choose_move(agent: str, game: Game, state: State, rng: random.Random, depth: int) -> str:
@@ -173,7 +239,7 @@ def choose_move(agent: str, game: Game, state: State, rng: random.Random, depth:
         if agent == "greedy":
             value = math.inf if game.terminal(child) else -area_heuristic(game, child)
         else:  # search
-            value = -search(game, child, depth - 1).value
+            value = -search(game, child, depth - 1, order="heuristic").value
         if value > best_value:
             best_move, best_value = move, value
     return best_move
@@ -197,10 +263,10 @@ def play_match(game: Game, state: State, a: str, b: str, depth=4, seed=0, show=T
 
 
 def game_from_ascii(rows: list[str]) -> tuple[Game, State]:
-    """Cria uma grade ortogonal: # vazio, * livre, letras nomeiam blocos.
+    """Cria uma grade ortogonal: # vazio, * livre, A/B marcadores iniciais.
 
-    x e c são os marcadores iniciais. Outras letras são blocos nomeados;
-    cada * recebe um nome automático. Os vizinhos ortogonais se conectam.
+    Outras letras nomeiam vértices; cada * recebe um nome automático.
+    Vizinhos ortogonais são conectados por arestas.
     """
     rows = [row.replace(" ", "") for row in rows if row.strip()]
     if not rows or len(rows) > 20 or max(map(len, rows)) > 20:
@@ -209,8 +275,8 @@ def game_from_ascii(rows: list[str]) -> tuple[Game, State]:
     rows = [row.ljust(columns, "#") for row in rows]
     if any(char not in "#*" and not char.isalpha() for row in rows for char in row):
         raise ValueError("Use somente #, * e letras.")
-    if sum(row.count("x") for row in rows) != 1 or sum(row.count("c") for row in rows) != 1:
-        raise ValueError("O tabuleiro precisa ter exatamente um x e um c.")
+    if sum(row.count("A") for row in rows) != 1 or sum(row.count("B") for row in rows) != 1:
+        raise ValueError("O tabuleiro precisa ter exatamente um A e um B.")
 
     layout: dict[str, tuple[int, int]] = {}
     for row in range(len(rows)):
@@ -222,7 +288,7 @@ def game_from_ascii(rows: list[str]) -> tuple[Game, State]:
             else:
                 name = char
             if name in layout:
-                raise ValueError(f"Nome de bloco repetido: {name}")
+                raise ValueError(f"Nome de vértice repetido: {name}")
             layout[name] = (row, column)
 
     playable = {name for name in layout if not name.startswith("wall_")}
@@ -237,18 +303,23 @@ def game_from_ascii(rows: list[str]) -> tuple[Game, State]:
             )
             if neighbor in playable:
                 edges.append((name, neighbor))
-    game = Game(list(layout), edges, layout, player_names=("x", "c"))
-    return game, game.initial_state("x", "c")
+    vertices = [name for name in layout if not name.startswith("wall_")]
+    game = Game(vertices, edges, layout)
+    return game, game.initial_state("A", "B")
 
 
 def toy_game() -> tuple[Game, State]:
-    return game_from_ascii(["###c#", "###w#", "#A#v#", "#uxB#", "#####"])
+    """Exemplo do artigo: caminho v-u-A-w-x-y-B, com A iniciando."""
+    return game_from_ascii(["###B#", "###y#", "#v#x#", "#uAw#", "#####"])
 
 
 def analyze_moves(game: Game, state: State, depth: int | None = None) -> dict[str, float]:
     """Valor de cada jogada na perspectiva de quem está na vez."""
+    if depth is not None and depth < 1:
+        raise ValueError("A profundidade deve ser positiva ou None.")
+    child_depth = None if depth is None else depth - 1
     return {
-        move: -search(game, game.apply(state, move), depth).value
+        move: -search(game, game.apply(state, move), child_depth).value
         for move in game.moves(state)
     }
 
@@ -337,38 +408,8 @@ def run_play(args: argparse.Namespace) -> None:
     play_match(game, state, args.a, args.b, args.depth, args.seed)
 
 
-def run_experiment(args: argparse.Namespace) -> None:
-    if args.max_n < 4 or args.graphs < 1 or not 0 <= args.density <= 1:
-        raise ValueError("Use max-n >= 4, graphs >= 1 e 0 <= densidade <= 1.")
-    rng, rows = random.Random(args.seed), []
-    for n in range(4, args.max_n + 1):
-        for sample in range(args.graphs):
-            game = random_game(rng, n, args.density)
-            state = game.initial_state("v0", f"v{n - 1}")
-            plain, pruned = search(game, state, prune=False), search(game, state)
-            assert plain.value == pruned.value
-            rows.append({
-                "n": n, "sample": sample, "edges": game.edge_count,
-                "winner": "A" if plain.value == 1 else "B",
-                "plain_nodes": plain.nodes, "ab_nodes": pruned.nodes,
-                "cutoffs": pruned.cutoffs, "plain_seconds": plain.seconds,
-                "ab_seconds": pruned.seconds, "max_depth": plain.max_depth,
-            })
-            print(
-                f"n={n} grafo={sample} vencedor={rows[-1]['winner']} | "
-                f"nós {plain.nodes} -> {pruned.nodes} | podas={pruned.cutoffs} | "
-                f"tempo {plain.seconds:.4f}s -> {pruned.seconds:.4f}s"
-            )
-    if args.csv:
-        with Path(args.csv).open("w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
-        print(f"CSV salvo em {args.csv}")
-
-
 def run_gui(_args: argparse.Namespace) -> None:
-    from tnt_gui import main as gui_main
+    from tron_gui import main as gui_main
     gui_main()
 
 
@@ -386,14 +427,6 @@ def main() -> None:
     play.add_argument("--depth", type=int, default=4)
     play.add_argument("--seed", type=int, default=0)
     play.set_defaults(run=run_play)
-
-    experiment = commands.add_parser("experiment", help="compara com e sem poda")
-    experiment.add_argument("--max-n", type=int, default=7)
-    experiment.add_argument("--graphs", type=int, default=2)
-    experiment.add_argument("--density", type=float, default=0.25)
-    experiment.add_argument("--seed", type=int, default=0)
-    experiment.add_argument("--csv")
-    experiment.set_defaults(run=run_experiment)
 
     gui = commands.add_parser("gui", help="interface Tkinter do exemplo toy")
     gui.set_defaults(run=run_gui)

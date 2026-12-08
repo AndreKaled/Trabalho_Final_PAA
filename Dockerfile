@@ -8,9 +8,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY tnt_run.py tnt_gui.py test_tnt_run.py test_gui_smoke.py ./
+COPY tron.py tron_gui.py experimentos.py test_tron.py test_gui_smoke.py verifica_reducao_dirigida.py ./
 
-RUN python3 -m unittest -v test_tnt_run.py \
-    && xvfb-run -a python3 test_gui_smoke.py
+RUN python3 -m unittest -v test_tron.py \
+    && xvfb-run -a python3 test_gui_smoke.py \
+    && python3 verifica_reducao_dirigida.py
 
-CMD ["python3", "tnt_run.py", "gui"]
+CMD ["python3", "tron.py", "gui"]

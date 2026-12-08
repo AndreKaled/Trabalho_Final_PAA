@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interface Tkinter do exemplo toy: python3 tnt_run.py gui."""
+"""Interface Tkinter do exemplo toy: python3 tron.py gui."""
 
 import io
 import tkinter as tk
@@ -7,10 +7,10 @@ from contextlib import redirect_stdout
 from tkinter import messagebox
 from tkinter.scrolledtext import ScrolledText
 
-from tnt_run import analyze_moves, game_from_ascii, search, toy_game
+from tron import analyze_moves, game_from_ascii, search, toy_game
 
 
-class TntRunApp:
+class TronApp:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.game, self.initial = toy_game()
@@ -18,7 +18,7 @@ class TntRunApp:
         self.history: list[tuple[object, str]] = []
         self.moves_made: list[str] = []
 
-        root.title("TNT Run — exemplo combinatório")
+        root.title("Tron por sobrevivência — exemplo combinatório")
         root.configure(bg="#f4f6f8")
         root.columnconfigure(1, weight=1)
         root.rowconfigure(0, weight=1)
@@ -28,11 +28,11 @@ class TntRunApp:
         self.canvas = tk.Canvas(board_frame, width=300, height=300, bg="#dee2e6", highlightthickness=0)
         self.canvas.pack()
 
-        editor = tk.LabelFrame(board_frame, text="Editor: # vazio, * livre, x/c início")
+        editor = tk.LabelFrame(board_frame, text="Editor: # vazio, * livre, A/B início")
         editor.pack(fill="x", pady=(12, 0))
         self.editor = tk.Text(editor, width=30, height=6, font=("TkFixedFont", 10))
         self.editor.pack(padx=6, pady=6)
-        self.editor.insert("1.0", "###c#\n###w#\n#A#v#\n#uxB#\n#####")
+        self.editor.insert("1.0", "###B#\n###y#\n#v#x#\n#uAw#\n#####")
         editor_buttons = tk.Frame(editor)
         editor_buttons.pack(pady=(0, 6))
         tk.Button(editor_buttons, text="Aplicar tabuleiro", command=self.apply_board).pack(side="left", padx=4)
@@ -103,7 +103,7 @@ class TntRunApp:
     def load_toy(self) -> None:
         self.game, self.initial = toy_game()
         self.editor.delete("1.0", "end")
-        self.editor.insert("1.0", "###c#\n###w#\n#A#v#\n#uxB#\n#####")
+        self.editor.insert("1.0", "###B#\n###y#\n#v#x#\n#uAw#\n#####")
         self.depth_var.set(0)
         self.reset()
 
@@ -162,7 +162,15 @@ class TntRunApp:
         )
         self.history_label.config(text="Histórico: " + (" → ".join(self.moves_made) or "posição inicial"))
 
-        depth = self.depth_var.get() or None
+        try:
+            depth_value = self.depth_var.get()
+            if not 0 <= depth_value <= 8:
+                raise ValueError
+        except (tk.TclError, ValueError):
+            depth_value = 0
+            self.depth_var.set(0)
+        depth = depth_value or None
+
         for child in self.moves.winfo_children():
             child.destroy()
         if self.game.terminal(self.state):
@@ -197,7 +205,7 @@ def main() -> None:
         root = tk.Tk()
     except tk.TclError as error:
         raise SystemExit(f"Não foi possível abrir a interface. Configure DISPLAY/X11: {error}")
-    TntRunApp(root)
+    TronApp(root)
     root.mainloop()
 
 
