@@ -193,68 +193,53 @@ ALGORITMO GulosoSensores(G = (V,E))
 \subsection{Decisão exata em espaço polinomial}
 
 \begin{lstlisting}
-ALGORITMO VENCE(s = (G,R,p_A,p_B,t))
-    // Pré: V = {1,...,n}; M é a matriz de adjacência global de G;
-    //      s é uma posição válida e R contém os vértices livres.
-    // Pós: VERDADEIRO sse o jogador da vez tem estratégia vencedora em s.
+ALGORITMO VENCE(s = (G, R, p_A, p_B, t))
+    // Pós: VERDADEIRO sse o jogador da vez tem estratégia vencedora.
     para v := 1 até n:
-        // Invariante: nenhum movimento do prefixo já examinado leva a uma
-        // posição perdedora para o adversário.
-        se M[p_t][v] = 1 e v ∈ R:            // v é um movimento legal.
+        se M[p_t][v] = 1 e v ∈ R:       // v ∈ L(s)
             se t = A:
-                s' ← (G,R \ {v},v,p_B,B)
+                s' := (G, R \ {v}, v, p_B, B)
             senão:
-                s' ← (G,R \ {v},p_A,v,A)
+                s' := (G, R \ {v}, p_A, v, A)
 
             se ¬VENCE(s'):
-                retorne VERDADEIRO          // O adversário perde no filho.
+                retorne VERDADEIRO      // Movimento vencedor.
 
-    retorne FALSO                           // Não há movimento vencedor.
-    // Correção: indução forte em |R|; cada filho tem um vértice livre a menos.
-    // Complexidade: tempo exponencial no pior caso.
-    // Espaço: O(n^2) bits, com O(n) quadros de O(n) bits e M por referência.
+    retorne FALSO                       // Nenhum movimento vencedor.
 \end{lstlisting}
 
 \subsection{Redução de Tron-Pontuação para Tron-Sobrevivência}
 
 \begin{lstlisting}
-ALGORITMO ReducaoTronPontuacaoParaSobrevivencia(G,a,b)
-    // Pré: G é não direcionado; a,b ∈ V são distintos.
+ALGORITMO ReducaoTronPontuacaoParaSobrevivencia(G, a, b)
+    // Pré: G é não direcionado e a, b são vértices distintos de G.
     // Pós: a resposta para A é preservada ao trocar pontuação por sobrevivência.
-    retorne (G,a,b)
-    // Correção: segue do Lema do primeiro bloqueio, provado no artigo.
+    retorne (G, a, b)
     // Complexidade: O(N) para copiar uma entrada de N bits; saída com N bits.
 \end{lstlisting}
 
 \subsection{Busca Negamax com poda alfa-beta}
 
 \begin{lstlisting}
-ALGORITMO NegamaxAlfaBeta(s,d,alfa,beta)
-    // Pré: s é válida, d >= 0, alfa < beta e Avaliar(s) ∈ [-1,1].
-    // Pós: retorna o valor na perspectiva do jogador da vez, dentro da
-    //      janela [alfa,beta]. Na janela (-infinito,+infinito), retorna o
-    //      valor exato da busca de profundidade d; sem limite de d, o do jogo.
+ALGORITMO NegamaxAlfaBeta(s, d, alfa, beta)
+    // Pré: s é válida, d >= 0 e h(s) ∈ [-1,1].
+    // Pós: valor na perspectiva do jogador da vez.
     L ← MovimentosLegais(s)
     se L = ∅:
-        retorne -1                          // O jogador da vez foi eliminado.
+        retorne -1                         // Derrota.
     se d = 0:
-        retorne AvaliarArea(G,s)           // Folha heurística.
+        retorne Avaliar(s)                 // Folha heurística.
 
     melhor ← -infinito
-    para m ∈ OrdenarMovimentos(G,s,L):
-        // Invariante: melhor é o maior valor encontrado até agora. Se ele
-        // atinge beta, os ramos restantes não alteram a decisão ancestral.
-        filho ← Aplicar(s,m)
-        valor ← -NegamaxAlfaBeta(filho,d-1,-beta,-alfa)
-        melhor ← max(melhor,valor)
-        alfa ← max(alfa,melhor)
+    para m em OrdenarMovimentos(s, L):
+        filho ← Aplicar(s, m)
+        valor ← -NegamaxAlfaBeta(filho, d-1, -beta, -alfa)
+        melhor ← max(melhor, valor)
+        alfa ← max(alfa, melhor)
         se alfa >= beta:
-            interrompa                     // Poda alfa-beta.
+            interrompa                     // Poda dos ramos restantes.
 
     retorne melhor
-    // Correção: indução em d e invariante da janela, apresentados no artigo.
-    // Complexidade: O(b^d) chamadas no pior caso, com ramificação b;
-    // cada avaliação heurística acrescenta O(|V|+|E|) por folha avaliada.
 \end{lstlisting}
 
 \subsection{Ordenação heurística de movimentos}
@@ -282,32 +267,27 @@ ALGORITMO OrdenarMovimentos(G,s,L)
 \subsection{Avaliação por espaço alcançável}
 
 \begin{lstlisting}
-ALGORITMO AvaliarArea(G,s = (G,R,p_A,p_B,t))
+ALGORITMO AvaliarArea(G, s = (G, R, p_A, p_B, t))
     // Pré: s é posição não terminal; R contém os vértices livres.
     // Pós: retorna (A_t-A_o)/(A_t+A_o), na perspectiva do jogador da vez.
-    A_t ← Alcancaveis(G,R,p_t)
-    A_o ← Alcancaveis(G,R,p_oponente(t))
-    retorne (A_t-A_o)/(A_t+A_o)
-    // Como s é não terminal, A_t >= 1 e o denominador é positivo.
-    // Garantia demonstrada no artigo: |h(s)-v(s)| <= 1+|h(s)| <= 2.
+    A_t ← Alcancaveis(G, R, p_t)
+    A_o ← Alcancaveis(G, R, p_oponente(t))
+    retorne (A_t - A_o) / (A_t + A_o)
 
-ALGORITMO Alcancaveis(G,R,inicio)
-    // Pré: inicio ∈ V e R ⊆ V é o conjunto de vértices livres.
+ALGORITMO Alcancaveis(G, R, inicio)
     // Pós: retorna quantos vértices de R são alcançáveis a partir de inicio.
     visitados ← ∅
     pilha ← [inicio]
-
     enquanto pilha ≠ ∅:
         // Invariante: visitados contém apenas vértices de R já descobertos,
         // todos alcançáveis, e cada um foi empilhado exatamente uma vez.
         u ← Desempilhar(pilha)
-        para cada v ∈ Vizinhos(G,u):
+        para cada v ∈ Vizinhos(G, u):
             se v ∈ R e v ∉ visitados:
                 visitados ← visitados ∪ {v}
-                Empilhar(pilha,v)
-
+                Empilhar(pilha, v)
     retorne |visitados|
-    // Complexidade das duas chamadas a Alcancaveis: O(|V|+|E|).
+    // Complexidade das duas chamadas: O(|V|+|E|) no pior caso.
 \end{lstlisting}
 
 \end{document}

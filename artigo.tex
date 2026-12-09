@@ -76,17 +76,34 @@
 
 \begin{document}
 
-\maketitle
-
+% Titulo, autores e resumos ocupam a largura toda (modo 2 colunas)
+\makeatletter
+\twocolumn[\@maketitle
 \begin{abstract}
-  \pendente{Abstract em inglês (até 10 linhas) -- a escrever pelos autores.}
+  This work applies computational complexity theory to two problems. In Part~I, we model
+  the placement of air-quality sensors on the street network of Manaus as SENSORES-MANAUS,
+  an instance of Dominating Set. We prove that it is NP-complete, with a linear-time
+  verifier and the reduction VERTEX-COVER $\le_p$ SENSORES-MANAUS, and analyze a greedy
+  algorithm with ratio $\ln(\Delta+1)+1$, asymptotically optimal unless P $=$ NP. On real
+  OpenStreetMap data, the greedy algorithm used on average 12\% and at most 25\% more sensors
+  than the optimum. In Part~II, we prove that generalized Tron under the survival rule is
+  PSPACE-complete, via a reduction from the scoring variant, and evaluate Negamax with
+  alpha-beta pruning, which visited 92.9\% fewer nodes.
 \end{abstract}
-
 \begin{resumo}
-  \pendente{Resumo em português (até 10 linhas) -- a escrever pelos autores.}
+  Este trabalho aplica a teoria da complexidade computacional a dois problemas. Na Parte~I,
+  modelamos a escolha de pontos para sensores de qualidade do ar na malha viária de Manaus
+  como SENSORES-MANAUS, uma instância do Conjunto Dominante. Provamos que ele é NP-completo,
+  com um verificador linear e a redução VERTEX-COVER $\le_p$ SENSORES-MANAUS, e analisamos
+  um algoritmo guloso com razão $\ln(\Delta+1)+1$, assintoticamente ótima salvo P $=$ NP. Em
+  dados reais do OpenStreetMap, o guloso usou em média 12\% e no máximo 25\% de sensores a
+  mais que o ótimo. Na Parte~II, provamos que o Tron generalizado por sobrevivência é
+  PSPACE-completo, por uma redução a partir da variante por pontuação, e avaliamos o
+  Negamax com poda alfa-beta, que visitou 92,9\% menos nós.
 \end{resumo}
-
-% =====================================================================
+\vspace{12pt}]
+\makeatother
+\thispagestyle{empty}
 
 % =====================================================================
 % PARTE I (versao condensada, 08/12/2026)
@@ -295,47 +312,29 @@ pelas ruas é de até $R$ metros. O guloso usa 1.461, 510 e 155 sensores para $R
 
 
 
+
+% =====================================================================
 \section{Parte II --- Tron generalizado por sobrevivência}\label{sec:parte2}
 
 \subsection{Regras e exemplo}\label{sec:regras-tron}
 
-O Tron combinatório é um jogo de dois jogadores estudado por Bodlaender e Kloks \cite{bodlaender1990tron}. Cada participante controla um marcador e, em turnos alternados, desloca-o para um vértice adjacente ainda não visitado. Os jogadores percorrem caminhos próprios, mas compartilham o conjunto de vértices visitados: uma posição utilizada por qualquer participante torna-se indisponível para ambos. Perde o primeiro jogador que, em seu turno, não possuir um movimento legal.
-
-Consideramos a variante generalizada em grafos não direcionados com posições iniciais dadas. O tabuleiro é um grafo \(G=(V,E)\): cada vértice representa uma posição, e cada aresta indica um deslocamento permitido. O grafo e as posições iniciais fazem parte da entrada, de modo que o problema abrange tabuleiros de tamanho arbitrário. Ambos os jogadores conhecem o estado completo antes de cada decisão, e a condição de vitória é exclusivamente a sobrevivência, sem pontuação nem empate.
+O Tron combinatório, estudado por Bodlaender e Kloks \cite{bodlaender1990tron}, é um jogo finito de dois jogadores, determinístico e de informação perfeita. Em turnos alternados, cada marcador avança para um vértice adjacente ainda não visitado; vértices visitados ficam indisponíveis para ambos, e perde o primeiro jogador sem movimento legal. Consideramos grafos não direcionados e posições iniciais arbitrários, sem pontuação ou empate.
 
 \subsubsection*{Regras formais}
 
-Sejam \(A\) e \(B\) os jogadores, com \(A\) iniciando. Uma instância contém \(G=(V,E)\) e vértices iniciais distintos \(a,b\in V\). Uma posição é representada por
-
+Uma instância contém $G=(V,E)$ e vértices iniciais distintos $a,b\in V$, ocupados por $A$ e $B$, com $A$ iniciando. Uma posição é $s=(G,R,p_A,p_B,t)$, em que $R\subseteq V$ contém os vértices livres e $t\in\{A,B\}$ indica o turno. Posições válidas satisfazem $p_A,p_B\in V\setminus R$ e $p_A\neq p_B$. Inicialmente,
 \[
-s=(G,R,p_A,p_B,t),
+\begin{gathered}R=V\setminus\{a,b\},\\ p_A=a,\quad p_B=b,\quad t=A.\end{gathered}
 \]
-
-em que \(R\subseteq V\) é o conjunto de vértices disponíveis como destino, \(p_A\) e \(p_B\) são as posições dos marcadores e \(t\in\{A,B\}\) indica o jogador da vez. Uma posição válida satisfaz \(p_A,p_B\in V\setminus R\) e \(p_A\neq p_B\). Inicialmente,
-
+Os movimentos legais são $L(s)=N_G(p_t)\cap R$. Ao mover para $v\in L(s)$,
 \[
-R=V\setminus\{a,b\},\qquad p_A=a,\qquad p_B=b,\qquad t=A.
+\begin{gathered}R'=R\setminus\{v\},\quad p'_t=v,\\ t'=\operatorname{oponente}(t),\end{gathered}
 \]
-
-Os movimentos legais em \(s\) são
-
-\[
-L(s)=N_G(p_t)\cap R.
-\]
-
-Ao escolher \(v\in L(s)\), o jogador move seu marcador para \(v\) e o turno passa ao adversário:
-
-\[
-R'=R\setminus\{v\},\qquad p'_t=v,\qquad t'=\operatorname{oponente}(t),
-\]
-
-enquanto a posição do outro marcador permanece inalterada. O vértice deixado para trás continua fora de \(R\), o que impede qualquer retorno.
-
-Se \(L(s)=\varnothing\), o jogador da vez perde. Cada movimento remove exatamente um vértice de \(R\); logo, uma partida a partir de \(s\) possui no máximo \(|R|\) movimentos. O jogo é finito, determinístico, de informação perfeita e sempre termina com um vencedor. Por indução sobre \(|R|\), toda posição válida é vencedora para exatamente um dos jogadores.
+e o outro marcador permanece fixo. Se $L(s)=\varnothing$, o jogador da vez perde. Cada lance remove um vértice de $R$, logo há no máximo $|R|$ movimentos. Por indução sobre $|R|$, toda posição válida é vencedora para exatamente um jogador.
 
 \subsubsection*{Exemplo de posição}\label{sec:exemplo-tron}
 
-Considere o caminho \(v-u-A-w-x-y-B\). O losango azul representa \(A\), que realiza o primeiro movimento, e o círculo vermelho representa \(B\). Os vértices cinza estão disponíveis; os brancos e as posições iniciais já foram utilizados.
+No caminho $v-u-A-w-x-y-B$, o losango azul é $A$ e o círculo vermelho é $B$; vértices brancos e posições iniciais já foram usados. Inicialmente, $R=\{v,u,w,x,y\}$.
 
 \begin{figure}[ht]
 \centering
@@ -344,37 +343,33 @@ Considere o caminho \(v-u-A-w-x-y-B\). O losango azul representa \(A\), que real
 \label{fig:tron-toy}
 \end{figure}
 
-Inicialmente, \(R=\{v,u,w,x,y\}\), e \(A\) tem duas alternativas:
-
 \begin{itemize}
-\item
-  \textbf{Ramo perdedor:} após \(A\to u\), \(B\) é obrigado a jogar \(B\to y\). Em seguida, \(A\to v\) e \(B\to x\). O jogador \(A\) fica sem vértice disponível adjacente e perde.
-\item
-  \textbf{Ramo vencedor:} após \(A\to w\), \(B\) novamente só pode jogar \(B\to y\). Agora \(A\) responde \(w\to x\). Como \(x\) era o único movimento legal restante para \(B\), o adversário fica sem jogada e \(A\) vence.
+  \item \textbf{Ramo perdedor:} $A\to u$, $B\to y$, $A\to v$, $B\to x$; $A$ fica sem jogada.
+  \item \textbf{Ramo vencedor:} $A\to w$, $B\to y$, $A\to x$; $B$ fica sem jogada.
 \end{itemize}
 
-A escolha inicial \(A\to w\) é decisiva porque consome o último vértice acessível a \(B\). O exemplo mostra que não basta contar os vértices restantes: também é preciso considerar quem conseguirá utilizar primeiro cada passagem.
+A escolha $A\to w$ é decisiva porque consome o último vértice acessível a $B$: contar vértices restantes não basta; também é preciso avaliar quem chega primeiro a cada passagem.
 
 \subsubsection*{Estratégia vencedora e problema de decisão}
 
-Uma estratégia especifica o movimento escolhido em cada posição em que um jogador deve agir. Ela é vencedora se garantir a eliminação do adversário para todas as sequências de respostas possíveis. Assim, uma posição é vencedora para o jogador da vez quando existe um movimento que a transforma em uma posição perdedora para o adversário.
+Uma estratégia vencedora garante a eliminação do adversário contra toda sequência de respostas. Uma posição é vencedora para o jogador da vez quando existe movimento que a transforma em posição perdedora para o adversário.
 
-\textbf{TRON-SOBREVIVÊNCIA}
+\noindent\textbf{TRON-SOBREVIVÊNCIA}
 
-\textbf{Entrada:} um grafo não direcionado \(G=(V,E)\) e vértices iniciais distintos \(a,b\in V\).\\
-\textbf{Pergunta:} \(A\) possui estratégia vencedora a partir de \((G,V\setminus\{a,b\},a,b,A)\)?
+\noindent\textbf{Entrada:} um grafo não direcionado $G=(V,E)$ e vértices iniciais distintos $a,b\in V$.\\
+\noindent\textbf{Pergunta:} $A$ possui estratégia vencedora a partir de $(G,V\setminus\{a,b\},a,b,A)$?
 
-Durante a busca, a mesma pergunta é aplicada a posições intermediárias \((G,R,p_A,p_B,t)\), sob a perspectiva do jogador da vez. A alternância entre escolhas de \(A\) e respostas de \(B\) combina quantificações existenciais e universais. Como cada partida tem no máximo \(n-2\) movimentos, a árvore de jogo pode ser percorrida em profundidade com espaço polinomial; não estamos no cenário de jogos com número exponencial de movimentos associado a EXPTIME.
+A alternância de escolhas e respostas combina quantificações existenciais e universais. Como cada partida tem no máximo $n-2$ lances, a árvore pode ser percorrida em profundidade com espaço polinomial; não estamos no cenário de número exponencial de movimentos associado a EXPTIME.
 
 \subsection{Complexidade computacional}\label{sec:complexidade-tron}
 
-Adotamos a variante por sobrevivência, na qual perde o primeiro jogador incapaz de mover \cite{bodlaender1990tron}. Para provar PSPACE-dificuldade, utilizamos como problema auxiliar a variante por pontuação analisada por Miltzow, cuja resposta depende da quantidade de vértices visitados. O resultado utilizado vale para grafos não direcionados com posições iniciais dadas \cite{miltzow2012tron} e \cite[Teorema 3.20]{miltzow2015}.
+O Tron foi introduzido por Bodlaender e Kloks \cite{bodlaender1990tron}; aqui adotamos a sobrevivência, na qual perde o primeiro jogador incapaz de mover, e relacionamos essa regra à pontuação pelo Lema do primeiro bloqueio. A variante por pontuação é PSPACE-completa em grafos não direcionados com posições iniciais dadas \cite{miltzow2012tron,miltzow2015}, em particular no Teorema 2 de Miltzow \cite{miltzow2012tron}.
 
 \subsubsection*{Pertinência a PSPACE}\label{sec:pertinencia-pspace}
 
 \textbf{Teorema.} TRON-SOBREVIVÊNCIA pertence a PSPACE.
 
-\textbf{Demonstração.} Exibimos uma DFS com \emph{backtracking} que decide \(\operatorname{VENCE}(s)\) usando espaço polinomial. Seja \(n=|V|\). A entrada \(\langle G,a,b\rangle\) é representada pela matriz de adjacência \(M\) de \(G\), com \(n^2\) bits, e pelos vértices iniciais, com \(O(\log n)\) bits. A função recebe uma posição válida e gera os movimentos legais sob demanda:
+\textbf{Demonstração.} Representamos $\langle G,a,b\rangle$ pela matriz de adjacência $M$, com $n^2$ bits, e pelos vértices iniciais, com $O(\log n)$ bits. A DFS seguinte gera movimentos sob demanda:
 
 \begin{lstlisting}
 ALGORITMO VENCE(s = (G, R, p_A, p_B, t))
@@ -392,41 +387,24 @@ ALGORITMO VENCE(s = (G, R, p_A, p_B, t))
     retorne FALSO                       // Nenhum movimento vencedor.
 \end{lstlisting}
 
-Para decidir a instância original, chamamos \(\operatorname{VENCE}(s_0)\) em \(s_0=(G,V\setminus\{a,b\},a,b,A)\).
+Chamamos $\operatorname{VENCE}(s_0)$ em $s_0=(G,V\setminus\{a,b\},a,b,A)$. Por indução forte em $|R|$: se não há movimento legal, o retorno é FALSO, como exige a regra. Para $|R|=k\geq1$, cada filho tem $k-1$ vértices livres e é decidido corretamente pela hipótese. Se há movimento vencedor, seu filho retorna FALSO e o laço aceita; se o laço aceita, algum filho é perdedor para o adversário e, pela determinação do jogo, o movimento força a vitória.
 
-\textbf{Correção.} Provamos por indução forte em \(|R|\) que \(\operatorname{VENCE}(s)\) retorna VERDADEIRO se, e somente se, o jogador da vez tem estratégia vencedora. Se \(|R|=0\), ou mais geralmente se \(L(s)=\varnothing\), o jogador da vez perde e o laço retorna FALSO.
-
-Para \(|R|=k\geq1\), suponha a correção para toda posição com menos de \(k\) vértices disponíveis. Cada filho \(s'\) satisfaz \(|R'|=k-1\), e a hipótese se aplica. Se o jogador da vez tem estratégia vencedora, existe \(v^*\in L(s)\) que deixa o adversário em posição perdedora. A chamada correspondente retorna FALSO pela hipótese de indução, e o laço retorna VERDADEIRO. Reciprocamente, se o algoritmo retorna VERDADEIRO, algum filho retornou FALSO. Pela hipótese, o adversário não tem estratégia vencedora nesse filho; pela determinacia do jogo, o movimento correspondente força a vitória do jogador da vez.
-
-\textbf{Espaço.} A matriz \(M\) é mantida globalmente por referência, sem ser copiada nas chamadas. Cada movimento remove um vértice de \(R\), de modo que a pilha tem profundidade \(O(n)\). Cada quadro armazena um vetor de bits para \(R\), as posições \(p_A,p_B\), o jogador da vez e o iterador \(v\), totalizando \(O(n+\log n)=O(n)\) bits. Após o retrocesso, o mesmo espaço é reutilizado. Portanto,
-
+A matriz $M$ é global e compartilhada por referência. A pilha tem profundidade $O(n)$; cada quadro guarda $R$ em $n$ bits e os demais índices em $O(\log n)$ bits, totalizando $O(n)$ bits por quadro. Como o espaço é reutilizado no retrocesso,
 \[
 S(n)=O(n^2)+O(n)\cdot O(n)=O(n^2)\text{ bits},
 \]
-
-que é polinomial no tamanho da entrada. 
+polinomial na entrada.
 
 \subsubsection*{PSPACE-dificuldade}\label{sec:dificuldade-pspace}
 
-Definimos \textbf{TRON-PONTUAÇÃO} com os mesmos movimentos até o primeiro bloqueio. Se um jogador não tiver movimento legal, ele permanece em sua posição, enquanto o adversário continua; a partida termina quando nenhum dos dois puder se mover. Sejam \(s_A\) e \(s_B\) os números de vértices visitados, incluindo os iniciais. A resposta é SIM se \(A\) possui estratégia que garanta \(s_A>s_B\), contra todas as respostas de \(B\). Empates e vitórias de \(B\) correspondem a NÃO. TRON-PONTUAÇÃO é PSPACE-completo em grafos não direcionados com posições iniciais dadas \cite{miltzow2012tron,miltzow2015}. Em particular,
-
+Em \textbf{TRON-PONTUAÇÃO}, os movimentos são os mesmos até o primeiro bloqueio, mas o jogador bloqueado passa a vez até que ninguém possa mover. Se $s_A,s_B$ contam os vértices visitados, incluindo os iniciais, a resposta é SIM quando $A$ garante $s_A>s_B$; empate ou derrota é NÃO. Miltzow provou
 \[
 \mathrm{TQBF}\leq_p\text{TRON-PONTUAÇÃO}.
 \]
 
-No jogo por sobrevivência, quem fica preso primeiro perde imediatamente; no jogo por pontuação, o outro jogador ainda pode somar pontos. O seguinte lema relaciona os dois critérios.
+\textbf{Lema do primeiro bloqueio.} No primeiro turno sem movimento legal, o jogador da vez é o primeiro bloqueado, mesmo que o adversário também esteja preso. (1) Se for $A$, a pontuação final satisfaz $s_A\leq s_B$. (2) Se for $B$, satisfaz $s_A>s_B$.
 
-\textbf{Lema do primeiro bloqueio.} Considere o primeiro turno em que o jogador da vez não possui movimento legal. Esse jogador é o primeiro bloqueado, mesmo que o adversário também não tenha movimentos disponíveis.
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Se \(A\) é o primeiro bloqueado, a pontuação final satisfaz \(s_A\leq s_B\).
-\item
-  Se \(B\) é o primeiro bloqueado, a pontuação final satisfaz \(s_A>s_B\).
-\end{enumerate}
-
-\textbf{Demonstração.} Inicialmente, \(s_A=s_B=1\). Enquanto ninguém estiver bloqueado, os movimentos se alternam, começando por \(A\). No início de cada turno de \(A\), ambos realizaram o mesmo número de movimentos e \(s_A=s_B\); no início de cada turno de \(B\), \(A\) realizou um movimento a mais e \(s_A=s_B+1\). Se \(A\) for o primeiro bloqueado, sua pontuação permanece fixa, enquanto a de \(B\) só pode aumentar, provando o item 1. Se \(B\) for o primeiro bloqueado, \(A\) já está um ponto à frente e pode apenas aumentar sua pontuação, provando o item 2. 
+\textbf{Demonstração.} Inicialmente, $s_A=s_B=1$. Antes do bloqueio, os turnos alternam desde $A$: no início do turno de $A$, $s_A=s_B$; no de $B$, $s_A=s_B+1$. Se $A$ é bloqueado, sua pontuação fica fixa e a de $B$ só pode crescer, provando (1). Se $B$ é bloqueado, $A$ já está um ponto à frente e pode continuar somando, provando (2).
 
 \begin{table}[ht]
 \centering
@@ -444,36 +422,22 @@ $B$ & $s_A=s_B+1$ & $A$ vence & $A$ vence \\
 \end{tabularx}
 \end{table}
 
-Reduzimos \textbf{TRON-PONTUAÇÃO \(\leq_p\) TRON-SOBREVIVÊNCIA}, do problema conhecido para o problema estudado, usando a transformação identidade:
+Reduzimos \textbf{TRON-PONTUAÇÃO $\leq_p$ TRON-SOBREVIVÊNCIA} pela identidade: $f(G,a,b)=(G,a,b)$, em tempo $O(N)$ (pseudocódigo em \texttt{pseudocodigos.tex}).
 
-\begin{lstlisting}
-ALGORITMO ReducaoTronPontuacaoParaSobrevivencia(G, a, b)
-    // Pré: G é não direcionado e a, b são vértices distintos de G.
-    // Pós: a resposta para A é preservada ao trocar pontuação por sobrevivência.
-    retorne (G, a, b)
-    // Complexidade: O(N) para copiar uma entrada de N bits; saída com N bits.
-\end{lstlisting}
+\textbf{($\Rightarrow$)} Se $A$ tem estratégia $\omega$ que garante $s_A>s_B$, usamos a mesma estratégia até o primeiro bloqueio. Pelo item (1), $A$ não pode ser o primeiro bloqueado, pois isso impediria a vitória estrita por pontuação. Logo $B$ é bloqueado primeiro e perde imediatamente por sobrevivência.
 
-A transformação é polinomial e não acrescenta vértices, arestas ou gadgets. Sua correção segue nas duas direções.
+\textbf{($\Leftarrow$)} Se $\omega$ vence por sobrevivência, seguimo-la até o primeiro bloqueio e depois adotamos qualquer continuação legal determinística. Como $A$ não pode ser bloqueado primeiro em nenhuma resposta de $B$, o item (2) garante $s_A>s_B$ ao final.
 
-\textbf{(\(\Rightarrow\)) Pontuação implica sobrevivência.} Se \(\langle G,a,b\rangle\) é uma instância SIM de TRON-PONTUAÇÃO, seja \(\omega\) uma estratégia que garanta \(s_A>s_B\). Usamos \(\omega\) no jogo por sobrevivência até o primeiro bloqueio. Toda linha de respostas de \(B\) nesse jogo também é válida no jogo por pontuação. O primeiro bloqueado não pode ser \(A\), pois o item 1 do lema impediria a vitória estrita por pontuação. Logo, \(B\) é bloqueado primeiro e perde imediatamente. Assim, \(\omega\) garante a vitória por sobrevivência contra todas as respostas de \(B\).
-
-\textbf{(\(\Leftarrow\)) Sobrevivência implica pontuação.} Se \(A\) possui estratégia vencedora \(\omega\) por sobrevivência, seguimos \(\omega\) no jogo por pontuação até o primeiro bloqueio e adotamos depois qualquer continuação legal determinística previamente fixada. Contra qualquer linha de respostas de \(B\), o primeiro bloqueado não pode ser \(A\), pois isso daria a \(B\) uma linha vencedora contra \(\omega\) no jogo de sobrevivência. Portanto, \(B\) é bloqueado primeiro e, pelo item 2 do lema, toda continuação legal termina com \(s_A>s_B\).
-
-Por exemplo, no caminho \(a-u-b\), com \(A\) em \(a\) e \(B\) em \(b\), a jogada \(A\to u\) deixa \(B\) sem movimento: \(A\) vence por sobrevivência e também por pontuação, pois \(s_A=2>1=s_B\). Já no grafo com apenas os vértices iniciais e nenhuma aresta, \(A\) começa bloqueado, perde por sobrevivência e apenas empata por pontuação; como a vitória exige desigualdade estrita, ambas as respostas são NÃO.
-
-Obtemos a cadeia
-
+Obtemos, portanto,
 \begin{multline*}
 \mathrm{TQBF} \leq_p \text{TRON-PONTUAÇÃO} \\
 \leq_p \text{TRON-SOBREVIVÊNCIA}.
 \end{multline*}
-
-A primeira redução é o resultado de Miltzow; a segunda é a identidade cuja correção foi demonstrada. Como TQBF é PSPACE-completo \cite{sipser2020games}, TRON-SOBREVIVÊNCIA é PSPACE-difícil. Juntamente com a pertinência demonstrada na Seção~\ref{sec:pertinencia-pspace}, concluímos, portanto, TRON-SOBREVIVÊNCIA é PSPACE-completo.
+Como TQBF é PSPACE-completo \cite{sipser2020games}, e já provamos a pertinência, TRON-SOBREVIVÊNCIA é PSPACE-completo.
 
 \subsubsection*{Gadgets da construção dirigida}
 
-Para ilustrar a origem da dificuldade, apresentamos os gadgets essenciais da construção dirigida atribuída por Miltzow a Bodlaender. Dada uma TQBF \(\psi\), cada variável \(x_i\) é representada por um losango. O jogador dono da variável escolhe um ramo; o adversário percorre um vértice forçado, mantendo a sincronia. Para tornar \(x_i\) verdadeira, o jogador atravessa \(\neg x_i\), deixando \(x_i\) livre.
+Na construção atribuída por Miltzow a Bodlaender, cada variável $x_i$ de uma TQBF $\psi$ é um losango. Seu dono escolhe um ramo e o adversário percorre um vértice forçado, mantendo a sincronia; para tornar $x_i$ verdadeira, o jogador atravessa $\neg x_i$, deixando $x_i$ livre.
 
 \begin{figure}[ht]
 \centering
@@ -482,15 +446,15 @@ Para ilustrar a origem da dificuldade, apresentamos os gadgets essenciais da con
 \label{fig:tron-gadget}
 \end{figure}
 
-Terminadas as atribuições, \(A\) percorre uma fila de \(k-1\) vértices e \(B\) percorre outros \(k-1\) vértices de um ciclo de \(k\) cláusulas, deixando apenas \(c^*\) livre. Cada cláusula tem arcos para seus literais e para um \emph{dummy} sem saída. \(A\) entra em \(c^*\), \(B\) toma o dummy e \(A\) só se move se houver um literal verdadeiro livre. Assim, \(A\) vence exatamente quando \(\psi\) é verdadeira.
+Depois das atribuições, $A$ percorre uma fila de $k-1$ vértices e $B$ percorre $k-1$ vértices de um ciclo de $k$ cláusulas, deixando apenas $c^*$ livre. Cada cláusula aponta para seus literais e para um \emph{dummy} sem saída. $A$ entra em $c^*$, $B$ toma o dummy e $A$ só se move se houver literal verdadeiro livre; assim, $A$ vence exatamente quando $\psi$ é verdadeira.
 
-Em \texttt{verifica\_reducao\_dirigida.py}, comparamos a busca exaustiva com o valor da fórmula em 156 instâncias sintáticas com \(n=2\) e \(k\in\{2,3\}\): 32 verdadeiras e 124 falsas, sem divergências. O teste não cobre \(n>2\), toda a classe 3-CNF nem a versão não direcionada.
+Em \texttt{verifica\_reducao\_dirigida.py}, 156 instâncias com $n=2$ e $k\in\{2,3\}$ foram verificadas: 32 verdadeiras e 124 falsas, sem divergências. O teste não cobre $n>2$, toda a classe 3-CNF nem a versão não direcionada.
 
-A versão não direcionada de Miltzow \cite[Teorema 2]{miltzow2012tron} adiciona caminhos alongados, uma fila ramificada, um gadget para o dummy e caminhos de reserva, ajustados à pontuação. Não reapresentamos essa análise: a PSPACE-dificuldade segue de TRON-PONTUAÇÃO e do Lema do primeiro bloqueio, que transfere a resposta para o mesmo grafo não direcionado sob a regra de sobrevivência.
+A versão não direcionada de Miltzow \cite[Teorema 2]{miltzow2012tron} acrescenta caminhos alongados, fila ramificada, gadget para o dummy e caminhos de reserva. Não repetimos essa análise: a dificuldade segue da cadeia acima e do Lema do primeiro bloqueio.
 
 \subsection{Busca adversarial e garantia de qualidade}\label{sec:busca-tron}
 
-A determinação exata do vencedor pode ser feita por minimax. Utilizamos sua formulação Negamax, com valores na perspectiva do jogador da vez: \(+1\) representa vitória forçada e \(-1\), derrota. Em uma busca de profundidade limitada, folhas não terminais são estimadas por \(h(s)\in[-1,1]\).
+Usamos Negamax: $+1$ é vitória forçada e $-1$, derrota, sempre na perspectiva do jogador da vez. Em profundidade limitada, folhas não terminais são estimadas por $h(s)\in[-1,1]$.
 
 \begin{lstlisting}
 ALGORITMO NegamaxAlfaBeta(s, d, alfa, beta)
@@ -514,63 +478,29 @@ ALGORITMO NegamaxAlfaBeta(s, d, alfa, beta)
     retorne melhor
 \end{lstlisting}
 
-A chamada inicial usa \(\alpha=-\infty\) e \(\beta=+\infty\). Sem poda, a correção segue por indução em \(d\): os casos terminal e \(d=0\) são imediatos; para \(d>0\), a hipótese aplicada aos filhos fornece a recorrência
-
+Com $\alpha=-\infty$ e $\beta=+\infty$ na raiz, a correção sem poda segue por indução em $d$ e pela recorrência
 \[
 V_d(s)=\max_{m\in L(s)}\{-V_{d-1}(\operatorname{Aplicar}(s,m))\}.
 \]
-
-Para justificar a poda, usamos o invariante da janela: se o valor estiver entre \(\alpha\) e \(\beta\), ele é retornado exatamente; valores menores ou iguais a \(\alpha\) produzem \emph{fail-low}, e valores maiores ou iguais a \(\beta\) produzem \emph{fail-high}. O invariante vale nas folhas e é preservado pela negação da janela nos filhos. Quando \(\texttt{melhor}\geq\beta\), o valor maximizador da posição já é \(\geq\beta\); portanto, o ancestral minimizador não escolherá esse ramo, e os filhos restantes não podem alterar a decisão na raiz. Se não houver corte, todos os filhos são avaliados. Por indução, a poda preserva o valor minimax de profundidade limitada; se todos os terminais forem alcançados, preserva também o resultado exato do jogo.
+No invariante fail-soft, se o valor verdadeiro $V$ satisfaz $V\leq\alpha$, o retorno é $\leq\alpha$; se $V\geq\beta$, o retorno é $\geq\beta$ \cite{knuth1975}. Quando $\texttt{melhor}\geq\beta$, o ancestral minimizador evita esse ramo, e os filhos restantes não alteram a decisão. Sem corte, todos são avaliados. Por indução, a poda preserva o valor minimax de profundidade limitada; se todos os terminais são alcançados, preserva o resultado exato.
 
 \subsubsection*{Avaliação por espaço alcançável}
 
-Para uma posição não terminal, calculamos independentemente os vértices disponíveis que cada marcador pode alcançar. Sejam \(A_t(s)\) e \(A_o(s)\) essas quantidades para o jogador da vez e para o adversário. Definimos
-
+Sejam $A_t(s)$ e $A_o(s)$ as quantidades de vértices livres alcançáveis independentemente pelo jogador da vez e pelo adversário, calculadas por duas DFSs em $O(n+m)$. Definimos
 \[
 h(s)=\frac{A_t(s)-A_o(s)}{A_t(s)+A_o(s)}.
 \]
+A ordenação prioriza vitórias imediatas e depois a melhor avaliação para quem joga (pseudocódigo em \texttt{pseudocodigos.tex}). A busca visita $O(b^d)$ nós no pior caso, com ramificação $b$.
 
-\begin{lstlisting}
-ALGORITMO AvaliarArea(G, s = (G, R, p_A, p_B, t))
-    // Pré: s é posição não terminal; R contém os vértices livres.
-    // Pós: retorna (A_t-A_o)/(A_t+A_o), na perspectiva do jogador da vez.
-    A_t ← Alcancaveis(G, R, p_t)
-    A_o ← Alcancaveis(G, R, p_oponente(t))
-    retorne (A_t - A_o) / (A_t + A_o)
+\textbf{Proposição.} Seja $s$ não terminal. (a) Se $A_o(s)=0$, então $h(s)=1$ e o valor verdadeiro é $+1$. (b) Se as regiões alcançáveis são disjuntas e cada uma admite um caminho que a percorre inteira, então $v(s)=+1\iff h(s)>0$.
 
-ALGORITMO Alcancaveis(G, R, inicio)
-    // Pós: retorna quantos vértices de R são alcançáveis a partir de inicio.
-    visitados ← ∅
-    pilha ← [inicio]
-    enquanto pilha ≠ ∅:
-        // Invariante: visitados contém apenas vértices de R já descobertos,
-        // todos alcançáveis, e cada um foi empilhado exatamente uma vez.
-        u ← Desempilhar(pilha)
-        para cada v ∈ Vizinhos(G, u):
-            se v ∈ R e v ∉ visitados:
-                visitados ← visitados ∪ {v}
-                Empilhar(pilha, v)
-    retorne |visitados|
-    // Complexidade das duas chamadas: O(|V|+|E|) no pior caso.
-\end{lstlisting}
-
-Como a posição é não terminal, \(A_t(s)\geq1\) e o denominador é positivo. Na implementação, as contagens são feitas por duas DFSs, em tempo \(O(n+m)\). Na ordenação heurística, priorizamos vitórias imediatas e depois os movimentos com maior avaliação. Para fator de ramificação \(b\) e profundidade \(d\), a busca visita \(O(b^d)\) nós no pior caso; a poda melhora a execução prática, mas não elimina esse limite exponencial.
-
-A avaliação possui uma garantia de erro, embora fraca. Como \(A_t,A_o\geq0\), temos \(-1\leq h(s)\leq1\). Se \(v(s)\in\{-1,+1\}\) é o valor verdadeiro da posição, então
-
-\[
-|h(s)-v(s)|\leq1+|h(s)|\leq2.
-\]
-
-De fato, se \(h(s)\geq0\), o maior erro ocorre quando \(v(s)=-1\) e vale \(1+h(s)\); quando \(v(s)=+1\), o erro é \(1-h(s)\). O caso \(h(s)<0\) é simétrico. Além disso, posições terminais são avaliadas exatamente pelo Negamax, sem usar \(h\).
-
-Esse limitante \textbf{não} assegura que a jogada escolhida sob profundidade limitada seja ótima. As regiões contadas podem se sobrepor, e o número de vértices alcançáveis não determina a duração de um caminho nem quem chegará primeiro a um gargalo. Assim, \(h\) não é interpretada como probabilidade de vitória nem como avaliação admissível. A garantia exata vale quando a busca termina em posições terminais; fora desse caso, vale apenas o limite de erro demonstrado.
+\textit{Prova.} (a) Mover não cria vizinhos livres para o adversário, que fica sem movimento na sua vez; o jogador da vez tem movimento por $s$ ser não terminal. (b) Com regiões disjuntas, as jogadas são independentes: o jogador da vez faz $A_t$ lances, o adversário $A_o$, e ele vence se, e somente se, $A_t>A_o$. Fora desses casos não há garantia: as regiões podem se sobrepor, e o número de vértices alcançáveis não determina a duração de um caminho; assim, $h$ não é probabilidade de vitória nem avaliação admissível. Posições terminais são avaliadas exatamente pelo Negamax.
 
 \subsection{Experimentos}\label{sec:experimentos-tron}
 
-O simulador foi validado na posição da Seção~\ref{sec:exemplo-tron} e em 15 testes automatizados. As demais instâncias são grafos conexos gerados com sementes fixas, com arestas e posições iniciais registradas nos CSVs. A comparação exata usa ordenação lexicográfica; os experimentos de profundidade e as partidas usam ordenação heurística. Tempos e profundidades obtidas sob orçamento dependem do computador e da carga de execução.
+O simulador foi validado no exemplo e em 15 testes automatizados. Os grafos conexos usam sementes fixas, e arestas, posições e configurações estão registradas nos CSVs. A comparação exata usa ordem lexicográfica; profundidade e partidas usam ordenação heurística. Tempos dependem do computador e da carga.
 
-\textbf{Busca exata e poda.} Foram usados quatro grafos para cada \(n\in\{5,6,7,8,10,12,14,16\}\), totalizando 32 instâncias e 64 buscas. As duas implementações retornaram o mesmo valor em todas as posições. O total de nós visitados caiu de 622.613 sem poda para 44.330 com poda, uma redução de 92,9\%. O ganho foi mais acentuado nas instâncias maiores: para \(n=16\), as médias foram 137.551,75 e 9.017,25 nós, respectivamente. A Figura~\ref{fig:tron-poda} usa escala logarítmica para apresentar conjuntamente valores de magnitudes muito diferentes.
+\textbf{Busca exata e poda.} Para cada $n\in\{5,6,7,8,10,12,14,16\}$, quatro grafos foram testados, totalizando 32 instâncias e 64 buscas. Os valores com e sem poda coincidiram em todas. O total de nós caiu de 622.613 para 44.330, redução de 92,9\% (Figura~\ref{fig:tron-poda}).
 
 \begin{figure}[ht]
 \centering
@@ -579,7 +509,7 @@ O simulador foi validado na posição da Seção~\ref{sec:exemplo-tron} e em 15 
 \label{fig:tron-poda}
 \end{figure}
 
-\textbf{Profundidade sob orçamento.} Foram usados dois grafos para cada \(n\in\{12,24,48,96\}\), três repetições e orçamentos de 0,005 a 2 s, totalizando 240 execuções. Registramos apenas a última profundidade totalmente concluída antes do prazo, descartando chamadas interrompidas; profundidade zero significa que nem a primeira iteração foi concluída. A ordem das variantes foi alternada entre repetições.
+\textbf{Profundidade sob orçamento.} Foram dois grafos para cada $n\in\{12,24,48,96\}$, três repetições e orçamentos de 0,005 a 2 s, totalizando 240 execuções. Registramos apenas a última profundidade totalmente concluída; zero significa que nem a primeira iteração terminou. A ordem das variantes foi alternada, e a poda aumentou a profundidade média em todos os orçamentos.
 
 \begin{table}[ht]
 \centering
@@ -598,8 +528,6 @@ O simulador foi validado na posição da Seção~\ref{sec:exemplo-tron} e em 15 
 \end{tabular}
 \end{table}
 
-A poda aumentou a profundidade média em todos os orçamentos. O maior excedente de tempo foi 28,125 ms, observado em uma execução com \(n=96\) e orçamento de 0,005 s; ele decorre da verificação do prazo entre operações e está registrado no CSV.
-
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figuras/profundidade_tempo.png}
@@ -607,16 +535,7 @@ A poda aumentou a profundidade média em todos os orçamentos. O maior excedente
 \label{fig:tron-profundidade}
 \end{figure}
 
-A separação por tamanho mostra o custo do aumento do grafo. Com poda e orçamento de 2 s, as profundidades médias foram 10 para \(n=12\), 8,50 para \(n=24\), 4,50 para \(n=48\) e 2 para \(n=96\). Para \(n=12\), todas as execuções atingiram o teto a partir de 0,5 s, de modo que valores posteriores não representam ganho adicional. Para \(n=96\), nenhuma iteração terminou com 0,005 ou 0,02 s. Assim, o resultado agregado deve ser interpretado junto com a saturação e os zeros registrados nos dados.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figuras/profundidade_vertices.png}
-\caption{Profundidade média com poda, separada pelo número de vértices e pelo orçamento de tempo.}
-\label{fig:tron-profundidade-n}
-\end{figure}
-
-\textbf{Taxa de vitória.} Foram usados seis grafos para cada \(n\in\{8,12,16,20\}\), duas configurações de posições iniciais e os dois lados para a busca. Cada par profundidade--adversário disputou 96 partidas; com profundidades 3, 4 e 5 e dois adversários, foram 576 partidas. As configurações são emparelhadas por grafo, posições e semente, mas não são observações totalmente independentes.
+\textbf{Taxa de vitória.} Foram seis grafos para cada $n\in\{8,12,16,20\}$, duas configurações iniciais e os dois lados. Cada par profundidade--adversário disputou 96 partidas; com profundidades 3, 4 e 5 e dois adversários, foram 576 partidas. As configurações são emparelhadas, mas não totalmente independentes.
 
 \begin{table}[ht]
 \centering
@@ -638,7 +557,7 @@ A separação por tamanho mostra o custo do aumento do grafo. Com poda e orçame
 \end{tabular}
 \end{table}
 
-Contra o agente aleatório, a taxa geral aumentou em todas as profundidades. Contra o guloso, passou de 74,0\% na profundidade 3 para 84,4\% na 4, mas recuou para 80,2\% na 5. Portanto, profundidade maior melhorou o desempenho médio nesse conjunto, sem produzir ganho monotônico em todos os adversários. As taxas como \(A\) foram superiores às obtidas como \(B\) nas seis configurações, evidenciando a influência do lado nesses emparelhamentos.
+Contra o aleatório, a taxa aumentou em todas as profundidades. Contra o guloso, subiu de 74,0\% na profundidade 3 para 84,4\% na 4 e recuou para 80,2\% na 5: não há ganho monotônico. As taxas como $A$ superaram as de $B$ nas seis configurações, evidenciando a influência do lado.
 
 \begin{figure}[ht]
 \centering
@@ -647,7 +566,7 @@ Contra o agente aleatório, a taxa geral aumentou em todas as profundidades. Con
 \label{fig:tron-vitorias}
 \end{figure}
 
-Os dados, as sementes e o protocolo completo estão em \texttt{experimentos/}; \texttt{experimentos.py} recria os CSVs e as figuras, incluindo uma visualização suplementar das vitórias por lado em \texttt{taxas\_vitoria\_lado.svg}.
+Os dados, as sementes e o protocolo completo estão em \texttt{experimentos/}; \texttt{experimentos.py} recria os CSVs e as figuras.
 
 % =====================================================================
 % Referencias obrigatorias do trabalho ainda nao citadas no texto

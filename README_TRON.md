@@ -1,6 +1,6 @@
 # Tron combinatório por sobrevivência
 
-Simulador em Python padrão, com CLI e interface Tkinter. Implementa as regras descritas em `parte2_rascunho.md`:
+Simulador em Python padrão, com CLI e interface Tkinter. Implementa as regras descritas em `artigo.tex`:
 
 - o tabuleiro é um grafo não direcionado;
 - A começa e os jogadores alternam turnos;

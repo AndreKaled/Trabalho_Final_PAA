@@ -1,0 +1,61 @@
+% Apendices de declaracao de uso de IA, transcritos do Docs (08/12/2026).
+% NAO incluidos no artigo por padrao (ver \input comentado em main.tex).
+% A especificacao pede tambem o arquivo separado declaracao_ia.md.
+\appendix
+\section*{Apêndice A --- Uso de IA na Parte II}
+{\small
+\begin{longtable}{>{\raggedright}p{0.9cm}>{\raggedright}p{2.4cm}>{\raggedright}p{5.0cm}>{\raggedright\arraybackslash}p{4.4cm}}
+\hline
+\textbf{Data} & \textbf{Ferramenta} & \textbf{Uso} & \textbf{O que é nosso}\\
+\hline\endhead
+03/12 & Kimi k3.1 Pro, em modo agente no OpenCode & Busca de fontes primáias sobre complexidade em Tron e jogos de formação de caminhos que estivessem relacionados a TNT Run & Leitura e conferência de fontes, estudos próprios\\
+03/12 & Kimi k3.1 Pro, em modo agente no OpenCode & Reescrita de contextualização, organização e revisão textual da parte 2 & Revisão da reescrita e ajuste de comunicação mais clara, exemplo toy e definição das regras formais\\
+04/12 & Kimi k3.1 Pro, em modo agente no OpenCode & Escrita de simulador em Python com TKinter e Docker para preparação de experimentos previamente & Teste e observação de se o simulador representa fielmente às regras formais definidas do jogo\\
+04/12 & Kimi k3.1 Pro, em modo agente no OpenCode & Adaptação de texto presente no exemplo toy com a figura elaborada por autoria própria, para acompanhar a imagem & Imagem modelo de exemplo toy e explicação\\
+04/12 & Gemini Notebook LM, modelo não identificado pela plataforma & Revisão de conceitos, exemplos e explicação de como elaborar prova PSPACE & Filtragem de fontes primárias e secundárias que alimentam o RAG da ferramenta, leitura e estudos próprios\\
+05/12 & Kimi k3.1 Pro, em modo agente no OpenCode & Revisão conceitual de sucessivos rascunhos da prova de pertinência a PSPACE, com apontamentos sobre indução, correção, codificação e complexidade de espaço que não se mantinham coerentes com os argumentos, posterior transcrição para Markdown & Argumentos, provas, algoritmo, análise de complexidade, construção e reescrita da demonstração, incorporação e verificação das sugestões e revisão da versão final\\
+05/12 & Gemini Notebook LM, modelo não identificado pela plataforma & Revisão de conceitos, exemplos e explicação de como elaborar prova PSPACE-dificuldade & Fontes, estudos próprios, leitura\\
+06--08/12 & Kimi K3.1 Pro, em modo agente no OpenCode & Reformulação direta para TRON-SOBREVIVÊNCIA, condensação do texto e produção de fragmentos LaTeX & Escolha da variante, revisão das demonstrações e reescrita/revisão final de André\\
+07--08/12 & Kimi K3.1 Pro, em modo agente no OpenCode & Correções no simulador e ampliação dos experimentos: 64 buscas exatas, 240 execuções de profundidade e 576 partidas, com CSVs e figuras & Configuração das variáveis de entrada e análise revisadas por André; totais e taxas conferidos nos CSVs\\
+08/12 & Kimi K3.1 Pro, em modo agente no OpenCode & Verificação da construção dirigida em 156 instâncias: 32 verdadeiras, 124 falsas e 0 divergências & A construção de Miltzow é reconhecida como literatura; limitações do teste compreendidas por André\\
+07--08/12 & Kimi K3.1 Pro, em modo agente no OpenCode & Implementação do Negamax e auxílio na formalização do invariante da janela e da prova alfa-beta & Testes de concordância entre buscas com e sem poda; revisão e compreensão de André\\
+08--09/12 & Kimi K3.1 Pro, em modo agente no OpenCode & Auxílio na formalização da proposição sobre a avaliação $h$ e de sua demonstração & Revisão e compreensão de André; $h$ não é apresentada como probabilidade nem como avaliação admissível\\
+09/12 & Kimi K3.1 Pro, em modo agente no OpenCode & Organização do guia de defesa e consolidação de declaracao\_ia.md e deste complemento & Revisão final pelos dois autores antes da entrega\\
+\hline
+\end{longtable}}
+
+\section*{Apêndice B --- Declaração de uso de IA (Alexandre)}
+{\small
+\begin{longtable}{>{\raggedright}p{0.9cm}>{\raggedright}p{2.0cm}>{\raggedright}p{5.4cm}>{\raggedright\arraybackslash}p{4.4cm}}
+\hline
+\textbf{Data} & \textbf{Ferramenta} & \textbf{Uso} & \textbf{O que é nosso}\\
+\hline\endhead
+03/12 & Gemini Notebook & Busca de fontes e explicações alternativas do material das aulas (tabela do SAT, SAT $\to$ 3-SAT) & Leitura e estudo próprios\\
+03/12 & Claude (Opus 5.5) & Download da malha viária (OSM/Geofabrik) e dos focos do INPE; testes descartáveis de viabilidade & Escolha dos dados e do recorte\\
+03/12 & Claude (Opus 5.5) & Sugestão de referências para o jogo da Parte II & Escolha do jogo e da abordagem\\
+03/12 & Claude (Opus 5.5) & Sugestão de alternativas de modelagem (Conjunto Dominante, raio na construção do grafo) & Decisão final nossa\\
+03/12 & Claude (Opus 5.5) & Revisão de redação do texto 1a (contextualização) & Conteúdo e estrutura nossos\\
+03/12 & Claude (Opus 5.5) & Figura de referência do exemplo 1b (matplotlib), a partir do exemplo resolvido à mão & Grafo e solução ($K=2$ SIM, $K=1$ NÃO) nossos\\
+04/12 & Claude (Opus 5.5) & Formatação do Google Docs: colagem literal da formulação SENSORES-MANAUS e do verificador (Abordagens 1 e 2), fórmulas em texto Unicode, pseudocódigo em fonte de código, alinhamento e imagens & Formulação, verificador, pseudocódigo e análise de complexidade nossos, sem nenhuma palavra alterada\\
+04/12 & Claude (Opus 5.5) & Montagem e formatação deste apêndice a partir do registro de uso & Revisão e aprovação nossas\\
+05/12 & Claude (Opus 5.5) & Revisão de redação e coerência da prova de pertinência a NP, com inserção de passos apontados na revisão (cobertos $\subseteq V$; justificativa da cobertura; hipóteses $V\neq\emptyset$ e $c$ sem repetição; tamanho do certificado em bits), a pedido do autor & Prova, estrutura e argumentos nossos\\
+05/12 & Claude (Opus 5.5) & Revisão de redação e coerência da prova de NP-dificuldade (VERTEX-COVER $\le_p$ SENSORES-MANAUS): LaTeX$\to$Unicode, títulos e listas, renomeação de rótulos, pré-processamento como passo de $f$ e marcação da lacuna do ($\Leftarrow$) para o autor; figuras de referência da redução (exemplo $G\times G'$ e esquema do gadget, matplotlib) & Redução, gadget (nós $z_{uv}$), provas ($\Rightarrow$)/($\Leftarrow$) e exemplo nossos\\
+05/12 & Claude (Opus 5.5) & Inclusão de frase com as referências da redução (Garey \& Johnson 1979; Karp 1972) no início da prova de NP-dificuldade & Pedido de citar a origem da redução\\
+05/12 & Claude (Opus 5.5) & Formatação no Docs da seção de aproximação (heurística gulosa, razão $\rho$ e Dinur--Steurer): LaTeX$\to$Unicode, subtítulos, pseudocódigo em fonte de código e fórmulas centralizadas; texto colado sem alteração & Texto, algoritmo, prova da razão e análise de inaproximabilidade nossos\\
+03--05/12 & Claude (Opus 5.5) & Implementação do código e redação dos experimentos da Parte I, com guloso, PLI e gráficos & Configuração dos dados, análise dos resultados e revisão por Alexandre\\
+08/12 & Claude (Opus 5.5) & Formatação SBC e condensação da Parte I; redação de Resumo e Abstract & Revisão dos textos pelos dois autores\\
+08/12 & Claude (Opus 5.5) & Design dos slides e ilustrações desenhadas em código & Revisão dos textos e das escolhas visuais pelos dois autores\\
+\hline
+\end{longtable}}
+
+Feito manualmente, sem IA: formulação do problema, verificador e sua análise, exemplo 1b.
+
+As provas foram escritas por mim após estudo com o Gemini Notebook e as notas de aula.
+Correções pontuais de sinal, notação e coerência foram sugeridas pelo Gemini Notebook e
+pelo Claude e revisadas por mim.
+
+\noindent\textbf{Complemento à declaração de autoria.} A prova do invariante alfa-beta e a proposição sobre a avaliação $h$ receberam auxílio de IA na formalização e, portanto, não estão incluídas em uma declaração de ausência de IA. O código do simulador, os experimentos e parte da formatação também foram produzidos com IA, conforme os registros.
+
+A construção dos gadgets de Tron atribuída a Miltzow e Bodlaender pertence à literatura citada e não é reivindicada como gadget original dos autores. A contribuição própria da Parte II é a relação estabelecida pelo Lema do primeiro bloqueio e pela redução identidade.
+
+Esta consolidação foi preparada com apoio do Kimi K3.1 Pro, no OpenCode, em 09/12/2026, e permanece sujeita à revisão final dos dois autores antes da entrega.
